@@ -3,7 +3,7 @@ import { site } from '../content/site'
 import Reveal from './Reveal'
 
 // public/events.json is written at build time by scripts/fetch-luma.mjs,
-// so the page ships a plain list and calls nothing at runtime.
+// list and calls nothing at runtime.
 type LumaEvent = {
   title: string
   start: string // ISO

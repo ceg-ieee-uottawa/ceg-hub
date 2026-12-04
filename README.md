@@ -33,9 +33,9 @@ file has, which is where the editor autocomplete comes from.
 
 Drop files into `public/`:
 
-- `public/brand/` — `logo.png`, `hero.jpg`
-- `public/gallery/` — the strip, plus one picture per pillar card
-- `public/video/` — `industry-day.mp4` and `industry-day-poster.jpg`
+- `public/brand/`: `logo.png`, `hero.jpg`
+- `public/gallery/`: the strip, plus one picture per pillar card
+- `public/video/`: `industry-day.mp4` and `industry-day-poster.jpg`
 
 The video starts muted, because no browser will autoplay sound. The button on
 it turns the sound on, and that click is the viewer's own.
@@ -43,14 +43,14 @@ it turns the sound on, and that click is the viewer's own.
 ## Upcoming events
 
 `scripts/fetch-luma.mjs` reads the Luma calendar's iCal feed and writes
-`public/events.json`. It runs before every build, so the page ships a plain
+`public/events.json`. It runs before every build, so the page carries a plain
 list and calls nothing at runtime. Point it at the feed:
 
 ```sh
 LUMA_ICS="https://api.lu.ma/ics/get?entity=calendar&id=..." npm run events
 ```
 
-A calendar that is down writes an empty list rather than breaking the build.
+A calendar that is down writes an empty list, and the build carries on.
 Rebuilding is what refreshes the events, so the deploy wants a scheduled run.
 
 ## Stack
