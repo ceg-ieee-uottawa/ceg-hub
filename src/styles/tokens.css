@@ -1,0 +1,12 @@
+/* the whole palette. change these six numbers and the site changes. */
+:root {
+  --bg: 220 20% 6%;          /* page */
+  --surface: 220 18% 10%;    /* cards, header when stuck */
+  --line: 220 15% 18%;       /* hairlines, borders */
+  --ink: 45 10% 94%;         /* body text */
+  --muted: 220 10% 58%;      /* secondary text */
+  --brand: 210 95% 55%;      /* electric blue, the one accent */
+  --brand-soft: 200 100% 70%;/* lighter end of the gradient */
+
+  --shell-x: clamp(1.25rem, 5vw, 4rem); /* side gutter, one value everywhere */
+}

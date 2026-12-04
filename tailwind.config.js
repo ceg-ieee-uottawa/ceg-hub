@@ -1,0 +1,30 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      // every colour comes from a CSS variable in src/styles/tokens.css,
+      // so a palette change is one file and nothing else
+      colors: {
+        bg: 'hsl(var(--bg) / <alpha-value>)',
+        surface: 'hsl(var(--surface) / <alpha-value>)',
+        line: 'hsl(var(--line) / <alpha-value>)',
+        ink: 'hsl(var(--ink) / <alpha-value>)',
+        muted: 'hsl(var(--muted) / <alpha-value>)',
+        brand: 'hsl(var(--brand) / <alpha-value>)',
+        brandSoft: 'hsl(var(--brand-soft) / <alpha-value>)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+      },
+      maxWidth: { shell: '1240px' },
+      keyframes: {
+        // the gallery strip. half the distance, because the photos are listed twice
+        marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+      },
+      animation: { marquee: 'marquee 48s linear infinite' },
+    },
+  },
+  plugins: [],
+}
