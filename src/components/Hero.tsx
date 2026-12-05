@@ -1,40 +1,43 @@
 import { site } from '../content/site'
+import { asset } from '../lib/asset'
+import CircuitField from './CircuitField'
 
 export default function Hero() {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* photo, then a gradient that lets the type sit on top of it */}
+      {/* photo, then the scrims that let the type sit on top of it */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${site.hero.image})` }}
+        className="absolute inset-0 bg-cover bg-center opacity-70"
+        style={{ backgroundImage: `url(${asset(site.hero.image)})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/90 via-bg/75 to-bg" />
-      <div className="absolute inset-0 grid-pattern opacity-[0.18]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-bg/85 via-bg/70 to-bg" />
+
+      {/* the board, and the bloom in the top right corner */}
+      <CircuitField className="opacity-70" />
+      <div className="bloom absolute -right-40 -top-40 h-[42rem] w-[42rem] opacity-90" />
+      <div className="dot-grid absolute bottom-24 left-0 h-40 w-40 opacity-25" />
 
       <div className="shell relative z-10 w-full">
-        <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-brand">
-          {site.university}
-        </p>
+        <p className="eyebrow mb-5">{site.hero.eyebrow}</p>
 
-        <h1 className="text-[clamp(2.75rem,11vw,9rem)] font-black leading-[0.86] tracking-tight">
-          <span className="block">{site.hero.titleTop}</span>
-          <span className="block gradient-text">{site.hero.titleBottom}</span>
+        <h1 className="font-display text-[clamp(3rem,13vw,10rem)] font-bold leading-[0.84] tracking-tight">
+          <span className="block font-light">{site.hero.titleTop}</span>
+          <span className="block">{site.hero.titleBottom}</span>
         </h1>
 
-        <p className="mt-8 max-w-md text-balance text-lg text-muted">{site.hero.line}</p>
+        <div className="title-rule mt-7" />
+
+        <p className="mt-7 max-w-sm text-balance text-lg text-muted">{site.hero.line}</p>
 
         <a
           href="#join"
-          className="mt-10 inline-block rounded-full bg-brand px-8 py-4 font-semibold text-bg transition-transform hover:scale-[1.04]"
+          className="mt-9 inline-block rounded-sm bg-brand px-9 py-4 font-display text-sm uppercase tracking-[0.2em] text-ink transition-transform hover:scale-[1.04]"
         >
           {site.hero.cta}
         </a>
       </div>
 
-      {/* scroll cue */}
-      <div className="absolute inset-x-0 bottom-8 flex justify-center">
-        <span className="h-10 w-px animate-pulse bg-gradient-to-b from-transparent to-brand" />
-      </div>
+      <span className="absolute inset-x-0 bottom-8 mx-auto h-10 w-px animate-pulse bg-gradient-to-b from-transparent to-brand" />
     </section>
   )
 }

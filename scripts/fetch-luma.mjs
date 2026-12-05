@@ -4,7 +4,10 @@
 // "Subscribe > iCal" link, or edit the fallback below.
 import fs from 'node:fs/promises'
 
-const ICS = process.env.LUMA_ICS ?? '' // TODO the chapter's iCal feed
+// the chapter's calendar, cal-u510Y8aXqpPDzXo on Luma
+const ICS =
+  process.env.LUMA_ICS ??
+  'https://api.lu.ma/ics/get?entity=calendar&id=cal-u510Y8aXqpPDzXo'
 const OUT = new URL('../public/events.json', import.meta.url)
 
 // minimal iCal reader: unfold the continuation lines, then split on VEVENT
@@ -13,11 +16,13 @@ function parse(ics) {
   return [...text.matchAll(/BEGIN:VEVENT([\s\S]*?)END:VEVENT/g)].map(([, body]) => {
     const field = (name) => body.match(new RegExp(`^${name}[^:]*:(.*)$`, 'm'))?.[1]?.trim()
     const raw = field('DTSTART')
+    const description = field('DESCRIPTION') ?? ''
     return {
       title: field('SUMMARY') ?? 'Untitled',
       start: raw ? toIso(raw) : null,
       location: field('LOCATION') || undefined,
-      url: field('URL') ?? '',
+      // Luma writes no URL field, it puts the event page in the description
+      url: field('URL') ?? description.match(/https:\/\/(?:lu\.ma|luma\.com)\/\S+/)?.[0] ?? '',
     }
   })
 }

@@ -1,6 +1,7 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Pillars from './components/Pillars'
+import Conference from './components/Conference'
 import IndustryDay from './components/IndustryDay'
 import Gallery from './components/Gallery'
 import Events from './components/Events'
@@ -15,9 +16,9 @@ export default function App() {
       <main>
         <Hero />
         <Pillars />
+        <Conference />
         <IndustryDay />
         <Gallery />
-        <div className="shell"><div className="rule" /></div>
         <Events />
         <Join />
       </main>

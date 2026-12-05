@@ -1,12 +1,13 @@
-/* the whole palette. change these six numbers and the site changes. */
+/* The whole palette, read off the Instagram posters. Change these and the
+   site changes. Nothing else holds a colour. */
 :root {
-  --bg: 220 20% 6%;          /* page */
-  --surface: 220 18% 10%;    /* cards, header when stuck */
-  --line: 220 15% 18%;       /* hairlines, borders */
-  --ink: 45 10% 94%;         /* body text */
-  --muted: 220 10% 58%;      /* secondary text */
-  --brand: 210 95% 55%;      /* electric blue, the one accent */
-  --brand-soft: 200 100% 70%;/* lighter end of the gradient */
+  --bg: 330 8% 5%;           /* warm near black, #0d0b0c */
+  --surface: 345 12% 8%;     /* cards */
+  --line: 347 16% 14%;       /* hairlines, borders */
+  --ink: 40 8% 94%;          /* body text */
+  --muted: 350 6% 60%;       /* secondary text */
+  --brand: 355 78% 56%;      /* the red of the traces and the pads, #e73846 */
+  --brand-deep: 355 50% 19%; /* the maroon the glow fades into, #49181c */
 
   --shell-x: clamp(1.25rem, 5vw, 4rem); /* side gutter, one value everywhere */
 }

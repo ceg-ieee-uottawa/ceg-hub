@@ -11,23 +11,34 @@ export type Pillar = {
 
 export type Photo = { src: string; alt: string }
 
+export type Edition = { year: string; href: string }
+
 export type Site = {
   name: string
   shortName: string
   university: string
-  links: {
-    instagram: string
-    linkedin: string
-    luma: string
-    lumaSubscribe: string
-    email: string
-    conference: string
+  society: string
+  links: { instagram: string; linkedin: string; luma: string; email: string }
+  hero: {
+    titleTop: string
+    titleBottom: string
+    eyebrow: string
+    line: string
+    cta: string
+    image: string
   }
-  hero: { titleTop: string; titleBottom: string; line: string; cta: string; image: string }
   pillars: Pillar[]
-  industryDay: { title: string; line: string; video: string; poster: string }
+  conference: {
+    eyebrow: string
+    title: string
+    line: string
+    upcoming: { year: string; cta: string; href: string }
+    pastLabel: string
+    past: Edition[]
+  }
+  industryDay: { eyebrow: string; title: string; line: string; video: string; poster: string }
   gallery: { title: string; photos: Photo[] }
-  events: { title: string; empty: string; subscribe: string }
+  events: { eyebrow: string; title: string; empty: string; subscribe: string }
   join: { title: string; line: string; cta: string }
 }
 

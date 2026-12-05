@@ -1,29 +1,34 @@
 import { site } from '../content/site'
 import Reveal from './Reveal'
+import { asset } from '../lib/asset'
 
-// three cards, picture first, two words of text. this is the atmosphere section.
+// three cards, picture first, six words of text. this is the atmosphere section.
 export default function Pillars() {
   return (
-    <section id="community" className="shell py-28 md:py-40">
-      <div className="grid gap-6 md:grid-cols-3">
+    <section id="community" className="shell py-24 md:py-36">
+      <div className="grid gap-5 md:grid-cols-3">
         {site.pillars.map((p, i) => {
           const Tag = p.href ? 'a' : 'div'
+          const external = p.href?.startsWith('http')
           return (
             <Reveal key={p.id} delay={i * 110}>
               <Tag
-                {...(p.href ? { href: p.href, target: '_blank', rel: 'noreferrer' } : {})}
-                className="group block overflow-hidden rounded-2xl border border-line bg-surface transition-transform duration-300 hover:-translate-y-1"
+                {...(p.href ? { href: p.href } : {})}
+                {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className="card-lift group block overflow-hidden rounded-sm border border-line bg-surface"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <img
-                    src={p.image}
+                    src={asset(p.image)}
                     alt=""
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-2xl font-bold">{p.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{p.line}</p>
+                  <h3 className="font-display text-2xl font-semibold tracking-wide">{p.title}</h3>
+                  <div className="title-rule mt-3 h-[2px] w-10 opacity-80" />
+                  <p className="mt-3 text-sm text-muted">{p.line}</p>
                 </div>
               </Tag>
             </Reveal>

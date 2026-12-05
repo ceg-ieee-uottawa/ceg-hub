@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { site } from '../content/site'
 import Reveal from './Reveal'
+import { asset } from '../lib/asset'
 
 // Browsers only autoplay a video that is muted, so it starts muted and the
 // button turns the sound on. One click, and it is the viewer's click.
@@ -16,17 +17,17 @@ export default function IndustryDay() {
     setMuted(v.muted)
   }
 
-  const { industryDay: d } = site
+  const d = site.industryDay
 
   return (
-    <section className="shell py-28 md:py-40">
+    <section className="shell py-24 md:py-36">
       <Reveal>
-        <div className="relative overflow-hidden rounded-2xl border border-line">
+        <div className="relative overflow-hidden rounded-sm border border-line">
           <video
             ref={videoRef}
             className="aspect-video w-full object-cover"
-            src={d.video}
-            poster={d.poster}
+            src={asset(d.video)}
+            poster={asset(d.poster)}
             autoPlay
             muted
             loop
@@ -34,19 +35,22 @@ export default function IndustryDay() {
           />
 
           {/* type sits on the video, so it needs its own scrim */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/20 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
 
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-10">
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-6 p-6 md:p-10">
             <div>
-              <h2 className="text-4xl font-black md:text-6xl">{d.title}</h2>
-              <p className="mt-2 text-muted">{d.line}</p>
+              <p className="eyebrow mb-3">{d.eyebrow}</p>
+              <h2 className="font-display text-[clamp(2rem,7vw,5rem)] font-bold leading-none">
+                {d.title}
+              </h2>
+              <p className="mt-4 max-w-md text-balance text-muted">{d.line}</p>
             </div>
 
             <button
               type="button"
               onClick={toggleSound}
               aria-label={muted ? 'Turn the sound on' : 'Turn the sound off'}
-              className="shrink-0 rounded-full border border-line bg-bg/70 px-5 py-3 text-sm backdrop-blur transition-colors hover:border-brand hover:text-brand"
+              className="shrink-0 rounded-sm border border-line bg-bg/70 px-6 py-3 font-display text-xs uppercase tracking-[0.18em] backdrop-blur transition-colors hover:border-brand hover:text-brand"
             >
               {muted ? 'Sound on' : 'Sound off'}
             </button>

@@ -12,11 +12,11 @@ export default {
         ink: 'hsl(var(--ink) / <alpha-value>)',
         muted: 'hsl(var(--muted) / <alpha-value>)',
         brand: 'hsl(var(--brand) / <alpha-value>)',
-        brandSoft: 'hsl(var(--brand-soft) / <alpha-value>)',
+        brandDeep: 'hsl(var(--brand-deep) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['Barlow Semi Condensed', 'system-ui', 'sans-serif'],
+        display: ['Oswald', 'system-ui', 'sans-serif'],
       },
       maxWidth: { shell: '1240px' },
       keyframes: {

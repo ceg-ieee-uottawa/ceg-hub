@@ -1,5 +1,6 @@
 import { site } from '../content/site'
 import Reveal from './Reveal'
+import CircuitField from './CircuitField'
 
 // one link per place we actually are. order is the order we want people to go.
 const channels = [
@@ -10,16 +11,17 @@ const channels = [
 
 export default function Join() {
   return (
-    <section id="join" className="relative overflow-hidden py-32 md:py-48">
-      <div className="absolute inset-0 grid-pattern opacity-10" />
-      <div className="absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/10 blur-[120px]" />
+    <section id="join" className="relative overflow-hidden py-32 md:py-44">
+      <CircuitField className="opacity-40" />
+      <div className="bloom absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2" />
 
       <div className="shell relative text-center">
         <Reveal>
-          <h2 className="text-[clamp(2.5rem,9vw,7rem)] font-black leading-[0.9] gradient-text">
+          <h2 className="font-display text-[clamp(3rem,12vw,9rem)] font-bold leading-none">
             {site.join.title}
           </h2>
-          <p className="mx-auto mt-6 max-w-sm text-balance text-muted">{site.join.line}</p>
+          <div className="title-rule mx-auto mt-6" />
+          <p className="mx-auto mt-6 max-w-xs text-balance text-muted">{site.join.line}</p>
         </Reveal>
 
         <Reveal delay={140}>
@@ -30,7 +32,7 @@ export default function Join() {
                 href={c.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-line px-7 py-3 text-sm transition-colors hover:border-brand hover:text-brand"
+                className="rounded-sm border border-line px-8 py-3 font-display text-xs uppercase tracking-[0.18em] transition-colors hover:border-brand hover:text-brand"
               >
                 {c.label}
               </a>

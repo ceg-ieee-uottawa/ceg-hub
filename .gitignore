@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 public/events.json
+
+_claude
+.github
