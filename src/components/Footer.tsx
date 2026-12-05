@@ -7,8 +7,13 @@ export default function Footer() {
         <span className="text-center sm:text-left">
           {site.society} {site.name} &middot; {site.university}
         </span>
-        <a href={`mailto:${site.links.email}`} className="transition-colors hover:text-brand">
-          {site.links.email}
+        <a
+          href={site.links.instagram}
+          target="_blank"
+          rel="noreferrer"
+          className="transition-colors hover:text-brand"
+        >
+          @cegsc.ieee.uottawa
         </a>
       </div>
     </footer>

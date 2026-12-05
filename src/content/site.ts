@@ -15,7 +15,6 @@ export const site: Site = {
     instagram: 'https://www.instagram.com/cegsc.ieee.uottawa/',
     linkedin: 'https://www.linkedin.com/in/cegsc-ieee-uottawa-25879139b/',
     luma: 'https://luma.com/user/cegsc',
-    email: 'fabdo006@uottawa.ca',
   },
 
   // ---- first screen ----
@@ -24,7 +23,7 @@ export const site: Site = {
     titleTop: 'Computer',
     titleBottom: 'Engineering',
     eyebrow: 'uOttawa',
-    line: 'A community that builds, teaches and gathers.',
+    line: 'Everything here was built by students.',
     cta: 'Join us',
     image: '/brand/hero.jpg',
   },
@@ -40,14 +39,14 @@ export const site: Site = {
     {
       id: 'conference',
       title: 'Conference',
-      line: 'Once a year, the whole community in one room.',
+      line: 'One afternoon of talks.',
       image: '/gallery/conference.jpg',
       href: '#conference',
     },
     {
       id: 'industry',
       title: 'Industry Day',
-      line: 'The people who do the job, in the room.',
+      line: 'A day with the companies that hire us.',
       image: '/gallery/industry.jpg',
     },
   ],
@@ -59,7 +58,7 @@ export const site: Site = {
   conference: {
     eyebrow: 'Once a year',
     title: 'Computer Engineering Conference',
-    line: 'Speakers who have done the work, and the students who will.',
+    line: 'We bring in engineers and they tell us what the job is like.',
     upcoming: { year: '2027', cta: 'Apply for CEC 2027', href: '' },
     pastLabel: 'Past years',
     past: [{ year: '2026', href: 'https://www.cec-uottawa.ca/' }],
@@ -69,7 +68,7 @@ export const site: Site = {
   industryDay: {
     eyebrow: 'Kanata North',
     title: 'Industry Day',
-    line: 'Companies come to meet our students. Our students show what they built.',
+    line: 'They come to meet us. We show them what we built.',
     // put the file in public/video/. mp4, h.264, under about 20 MB if you can.
     video: '/video/industry-day.mp4',
     poster: '/video/industry-day-poster.jpg',
@@ -92,9 +91,9 @@ export const site: Site = {
 
   // ---- what is coming, read from Luma at build time ----
   events: {
-    eyebrow: 'The calendar',
+    eyebrow: 'Luma',
     title: 'What is next',
-    empty: 'Nothing on the calendar right now.',
+    empty: 'Nothing scheduled right now.',
     subscribe: 'Subscribe to the calendar',
   },
 

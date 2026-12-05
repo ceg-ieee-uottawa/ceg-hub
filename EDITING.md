@@ -18,7 +18,7 @@ file has, which is where the editor autocomplete comes from.
 | To change | Edit |
 |---|---|
 | The two hero words, the line under them, the button | `hero` |
-| Instagram, LinkedIn, Luma, email | `links` |
+| Instagram, LinkedIn, Luma | `links` |
 | The three cards (Verilog, Conference, Industry Day) | `pillars` |
 | The conference year, the apply link, the past editions | `conference` |
 | The Industry Day video and its poster frame | `industryDay` |

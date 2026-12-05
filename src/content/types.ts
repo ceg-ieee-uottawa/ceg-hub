@@ -18,7 +18,7 @@ export type Site = {
   shortName: string
   university: string
   society: string
-  links: { instagram: string; linkedin: string; luma: string; email: string }
+  links: { instagram: string; linkedin: string; luma: string }
   hero: {
     titleTop: string
     titleBottom: string
