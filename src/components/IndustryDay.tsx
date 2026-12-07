@@ -17,7 +17,7 @@ export default function IndustryDay() {
         <SectionTitle eyebrow={d.eyebrow} title={d.title} line={d.line} />
 
         <Reveal delay={120}>
-          <div className="mt-10">
+          <div className="mt-10 max-w-2xl">
             <Carousel slides={shared.industryDay.photos} alts={d.alts} />
           </div>
         </Reveal>

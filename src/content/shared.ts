@@ -55,33 +55,39 @@ export const shared: Shared = {
     past: [{ year: '2026', href: 'https://www.cec-uottawa.ca/' }],
     // the whole set from the last edition. add a file and a line and the
     // carousel grows with it.
+    // the whole set from the last edition, in the order they sit in the
+    // folder. add a file and a line and the carousel grows with it.
     photos: [
-      { id: 'balloons', src: '/conference/01.jpg' },
-      { id: 'stage', src: '/conference/02.jpg' },
-      { id: 'failure', src: '/conference/03.jpg' },
-      { id: 'ml', src: '/conference/04.jpg' },
-      { id: 'tables', src: '/conference/05.jpg' },
-      { id: 'hall', src: '/conference/06.jpg' },
-      { id: 'talking', src: '/conference/07.jpg' },
+      { id: 'seats', src: '/conference/01.jpg' },
+      { id: 'tables', src: '/conference/02.jpg' },
+      { id: 'verifier', src: '/conference/03.jpg' },
+      { id: 'speaker', src: '/conference/04.jpg' },
+      { id: 'ml', src: '/conference/05.jpg' },
+      { id: 'hallway', src: '/conference/06.jpg' },
+      { id: 'microscope', src: '/conference/07.jpg' },
       { id: 'audience', src: '/conference/08.jpg' },
       { id: 'filming', src: '/conference/09.jpg' },
-      { id: 'grad', src: '/conference/10.jpg' },
-      { id: 'wafer', src: '/conference/11.jpg' },
+      { id: 'failure', src: '/conference/10.jpg' },
+      { id: 'podium', src: '/conference/11.jpg' },
     ],
   },
 
   industryDay: {
     photos: [
-      { id: 'drone', src: '/industry-day/01.jpg' },
-      { id: 'mural', src: '/industry-day/02.jpg' },
-      { id: 'banner', src: '/industry-day/03.jpg' },
-      { id: 'demo', src: '/industry-day/04.jpg' },
-      { id: 'room', src: '/industry-day/05.jpg' },
-      { id: 'rover', src: '/industry-day/06.jpg' },
+      { id: 'room', src: '/industry-day/01.jpg' },
+      { id: 'rover', src: '/industry-day/02.jpg' },
+      { id: 'drone', src: '/industry-day/03.jpg' },
+      { id: 'mural', src: '/industry-day/04.jpg' },
+      { id: 'banner', src: '/industry-day/05.jpg' },
+      { id: 'demo', src: '/industry-day/06.jpg' },
     ],
   },
 
-  team: { photo: '/team/team.jpg', poster: '/team/poster.jpg' },
+  // in the order she named them
+  team: [
+    { id: 'poster', src: '/team/01.jpg' },
+    { id: 'stairwell', src: '/team/02.jpg' },
+  ],
 
   // landscape pictures only: the strip crops to one shape and a portrait
   // photo loses its head.

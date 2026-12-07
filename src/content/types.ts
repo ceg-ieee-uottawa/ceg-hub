@@ -47,7 +47,7 @@ export type Shared = {
     photos: PhotoRef[]
   }
   industryDay: { photos: PhotoRef[] }
-  team: { photo: string; poster: string }
+  team: PhotoRef[]
   gallery: PhotoRef[]
   opportunities: CardRef[]
   built: { id: string; image: string }[]
@@ -119,7 +119,12 @@ export type Copy = {
     alts: Record<string, string>
   }
 
-  team: { eyebrow: string; title: string; line: string; alt: string; posterAlt: string }
+  team: {
+    eyebrow: string
+    title: string
+    line: string
+    alts: Record<string, string>
+  }
 
   gallery: { title: string; alts: Record<string, string> }
 

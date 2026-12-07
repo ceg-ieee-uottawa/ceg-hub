@@ -21,7 +21,7 @@ export default function Conference() {
         {/* the pictures come before the words about applying, because they
             are what tells somebody whether they want to be in the room */}
         <Reveal delay={120}>
-          <div className="mt-10">
+          <div className="mt-10 max-w-2xl">
             <Carousel slides={photos} alts={c.alts} />
           </div>
         </Reveal>

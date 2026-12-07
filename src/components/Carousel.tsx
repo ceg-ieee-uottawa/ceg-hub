@@ -2,52 +2,80 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { fill } from '../content'
 import { useLang } from '../lib/lang'
 import { asset } from '../lib/asset'
+import type { PhotoRef } from '../content/types'
 
-// One big picture at a time. It moves on its own, slowly. Put the pointer on
-// it and it stops, arrows appear, and the strip scrolls by hand, by wheel or
-// by drag, because the native scroll is doing the work underneath.
-
-export type Slide = { id: string; src: string }
+// One picture at a time, whole: the frame is a fixed height and the picture
+// is fitted inside it, so a portrait and a landscape shot both arrive uncut.
+// It moves on its own, slowly, stops the moment the pointer reaches it, and
+// then scrolls by hand, by wheel or by the arrows.
+//
+// Circular, and the trick is three copies of the run side by side. The view
+// starts on the middle copy, and once the scrolling settles it jumps a whole
+// copy back or forward. The copies are identical, so the jump is invisible
+// and there is no end to hit in either direction.
 
 export default function Carousel({
   slides,
   alts,
   interval = 5000,
-  aspect = 'aspect-[16/9]',
+  frame = 'aspect-[3/2]',
 }: {
-  slides: Slide[]
+  slides: PhotoRef[]
   alts: Record<string, string>
   interval?: number
-  aspect?: string
+  frame?: string
 }) {
   const { copy } = useLang()
   const track = useRef<HTMLDivElement>(null)
+  const settle = useRef<number>(0)
   const [paused, setPaused] = useState(false)
   const [at, setAt] = useState(0)
+  const run = [...slides, ...slides, ...slides]
 
-  const goTo = useCallback((index: number) => {
+  // start on the first picture of the middle copy, every load
+  useEffect(() => {
     const el = track.current
     if (!el) return
-    const slide = el.children[index] as HTMLElement | undefined
-    if (slide) el.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' })
+    el.scrollLeft = el.scrollWidth / 3
+  }, [slides.length])
+
+  const step = useCallback((by: number) => {
+    const el = track.current
+    if (!el) return
+    el.scrollTo({ left: el.scrollLeft + by * el.clientWidth, behavior: 'smooth' })
   }, [])
 
-  const step = useCallback(
-    (by: number) => goTo((at + by + slides.length) % slides.length),
-    [at, goTo, slides.length],
+  const goTo = useCallback(
+    (index: number) => {
+      const el = track.current
+      if (!el) return
+      const from = Math.round(el.scrollLeft / el.clientWidth) % slides.length
+      let by = index - from
+      // take the short way round
+      if (by > slides.length / 2) by -= slides.length
+      if (by < -slides.length / 2) by += slides.length
+      step(by)
+    },
+    [slides.length, step],
   )
 
-  // which slide is in front, read off the real scroll position, so dragging
-  // and the arrows and the timer all agree
   useEffect(() => {
     const el = track.current
     if (!el) return
     const onScroll = () => {
-      const index = Math.round(el.scrollLeft / el.clientWidth)
-      setAt(Math.min(Math.max(index, 0), slides.length - 1))
+      setAt(Math.round(el.scrollLeft / el.clientWidth) % slides.length)
+      window.clearTimeout(settle.current)
+      settle.current = window.setTimeout(() => {
+        const copy = el.scrollWidth / 3
+        if (el.scrollLeft < copy - 1) el.scrollLeft += copy
+        else if (el.scrollLeft > copy * 2 - 1) el.scrollLeft -= copy
+      }, 180)
     }
     el.addEventListener('scroll', onScroll, { passive: true })
-    return () => el.removeEventListener('scroll', onScroll)
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      window.clearTimeout(settle.current)
+    }
   }, [slides.length])
 
   useEffect(() => {
@@ -69,16 +97,16 @@ export default function Carousel({
     >
       <div
         ref={track}
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-sm border border-line [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto rounded-sm border border-line bg-surface [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {slides.map((slide) => (
-          <figure key={slide.id} className="w-full shrink-0 snap-center">
+        {run.map((slide, i) => (
+          <figure key={`${slide.id}-${i}`} className={`w-full shrink-0 snap-center ${frame}`}>
             <img
               src={asset(slide.src)}
-              alt={alts[slide.id] ?? ''}
-              loading="lazy"
+              alt={i < slides.length ? (alts[slide.id] ?? '') : ''}
+              loading={i < slides.length * 2 ? 'eager' : 'lazy'}
               draggable={false}
-              className={`${aspect} w-full object-cover`}
+              className="h-full w-full object-contain"
             />
           </figure>
         ))}

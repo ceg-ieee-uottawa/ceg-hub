@@ -50,7 +50,7 @@ export const en: Copy = {
 
   communityHero: {
     eyebrow: 'Kanata North to campus',
-    title: 'A computer engineer builds the layer nobody sees',
+    title: 'What it is to be a computer engineer',
     line: 'The board under the screen, the logic inside the chip, the code that runs before an operating system does. Four years of it here, and a city that hires for it twenty minutes up the highway.',
     alt: 'Lit optical fibre, the strands spreading out of the bundle',
   },
@@ -97,17 +97,17 @@ export const en: Copy = {
     applyCta: 'Apply for CEC {year}',
     pastLabel: 'Past years',
     alts: {
-      balloons: 'The CEC letters in balloons above a full auditorium',
-      stage: 'A speaker on stage with the room filled behind him',
+      seats: 'Students in the lecture seats, one laptop open between them',
+      tables: 'Two students at a table with their laptops open',
+      verifier: 'A talk under a slide reading I am a verifier',
+      speaker: 'A speaker on stage with his name on the screen behind him',
+      ml: 'A slide asking what machine learning engineering is',
+      hallway: 'Four people talking in the room beside the hall',
+      microscope: 'A USB microscope over a circuit board on a desk',
+      audience: 'The audience from the side of the hall',
+      filming: 'A student photographing the room from the back table',
       failure: 'A speaker in front of a slide reading failure',
-      ml: 'A slide on machine learning in front of a seated audience',
-      tables: 'Students around a table with laptops open',
-      hall: 'The lecture hall filling up before the first talk',
-      talking: 'Two attendees talking between sessions',
-      audience: 'The audience from the stage, hands up',
-      filming: 'A student filming the stage from the seats',
-      grad: 'A speaker taking questions after a talk',
-      wafer: 'A silicon wafer passed around the front row',
+      podium: 'A speaker at the podium taking the room through her slides',
     },
   },
 
@@ -116,12 +116,12 @@ export const en: Copy = {
     title: 'Industry Day',
     line: 'Engineers from the companies up the highway spend an afternoon in the building. Bring something you made.',
     alts: {
-      drone: 'Three people around a drone on a table',
-      mural: 'Two students in front of the engineering mural',
-      banner: 'A talk under an IEEE banner',
-      demo: 'Two students showing a demo on a laptop',
-      room: 'A full room listening to a talk',
+      room: 'A full room listening to the first talk',
       rover: 'The uORover team standing behind their rover',
+      drone: 'Three people around a camera rig on a table',
+      mural: 'Two students at a demo table in front of the tech mural',
+      banner: 'A talk at the podium beside an IEEE banner',
+      demo: 'Two people at a demo table with their screens running',
     },
   },
 
@@ -129,8 +129,10 @@ export const en: Copy = {
     eyebrow: 'The team',
     title: 'Built by students',
     line: 'An executive of undergraduates runs every event on this page. The roles turn over each spring, and the applications go out on Instagram.',
-    alt: 'The chapter executive on the stairs',
-    posterAlt: 'The poster calling for the next executive',
+    alts: {
+      poster: 'The chapter executive on the steps, under the CEGSC letters',
+      stairwell: 'The executive in the engineering building walkway',
+    },
   },
 
   gallery: {

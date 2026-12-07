@@ -7,4 +7,8 @@ broadcast.jpg  unsplash.com/photos/ec94ef00ce2a
 embedded.jpg   unsplash.com/photos/bdd631490fcb
 chips.jpg      unsplash.com/photos/c17d41830450
 
+One more, in public/opportunities:
+
+fpga.jpg       unsplash.com/photos/yYWOYeX-jLY
+
 Every other photograph on the site is the chapter's own.

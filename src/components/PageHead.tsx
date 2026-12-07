@@ -1,16 +1,32 @@
+import CircuitField from './CircuitField'
 import Reveal from './Reveal'
 
-// The block at the top of a page: the page's own title, big, with its line.
+// The block at the top of a page: the page's own title, big, over the board
+// and the bloom, so a page that opens on words still opens on the identity.
 export default function PageHead({ title, line }: { title: string; line: string }) {
   return (
-    <header className="shell pb-4 pt-32 md:pt-40">
-      <Reveal>
-        <h1 className="max-w-4xl font-display text-[clamp(2.25rem,6.5vw,5rem)] font-bold leading-[0.95]">
-          {title}
-        </h1>
-        <div className="title-rule mt-6" />
-        <p className="mt-6 max-w-xl text-balance text-lg text-muted">{line}</p>
-      </Reveal>
+    <header className="relative overflow-hidden border-b border-line">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          maskImage: 'radial-gradient(75% 70% at 18% 55%, transparent 30%, black 80%)',
+          WebkitMaskImage: 'radial-gradient(75% 70% at 18% 55%, transparent 30%, black 80%)',
+        }}
+      >
+        <CircuitField />
+      </div>
+      <div className="bloom absolute -right-32 -top-48 h-[34rem] w-[34rem] opacity-70" />
+      <div className="dot-grid absolute bottom-6 left-0 h-32 w-32 opacity-20" />
+
+      <div className="shell relative z-10 pb-16 pt-32 md:pb-20 md:pt-40">
+        <Reveal>
+          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,6.5vw,5rem)] font-bold leading-[0.95]">
+            {title}
+          </h1>
+          <div className="title-rule mt-6" />
+          <p className="mt-6 max-w-xl text-balance text-lg text-muted">{line}</p>
+        </Reveal>
+      </div>
     </header>
   )
 }

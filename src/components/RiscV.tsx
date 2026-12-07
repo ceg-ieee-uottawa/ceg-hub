@@ -24,7 +24,7 @@ export default function RiscV() {
               src={asset(shared.riscv.poster)}
               alt={r.alt}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover opacity-90 transition duration-700 hover:scale-105 hover:opacity-100"
+              className="w-full opacity-90 transition-opacity duration-700 hover:opacity-100"
             />
           </figure>
         </Reveal>
