@@ -11,54 +11,46 @@
 // cannot break a link. Anything that is the same in both languages belongs in
 // shared.ts.
 
-// ---------- shared: the things that are not words ----------
+export type PhotoRef = { id: string; src: string }
 
-export type PillarRef = {
+export type CardRef = {
   id: string
   image: string
-  href?: string // set it and the card becomes a link
-}
-
-export type PhotoRef = {
-  id: string
-  src: string
+  href?: string // empty renders the card without a link
 }
 
 export type Edition = { year: string; href: string }
 
-export type LinkCard = {
-  id: string
-  href: string // empty renders the card without a link
-}
-
 export type ArticleRef = {
   id: string
-  href: string // empty marks it as a draft and greys the card out
+  href: string // empty marks it a draft and greys the card out
   date: string // yyyy-mm-dd, or empty while it is a draft
 }
 
 export type Shared = {
   links: { instagram: string; linkedin: string; luma: string }
   hero: { image: string }
-  pillars: PillarRef[]
+  doors: { id: string; to: string; image: string }[]
+  pillars: CardRef[]
   conference: {
     upcoming: { year: string; href: string }
     past: Edition[]
+    photos: PhotoRef[]
   }
   industryDay: { photos: PhotoRef[] }
+  team: { photo: string }
   gallery: PhotoRef[]
-  community: LinkCard[]
+  opportunities: CardRef[]
+  built: PhotoRef[]
   articles: ArticleRef[]
 }
 
 // ---------- copy: one of these per language ----------
 
-export type PillarCopy = { title: string; line: string }
+type Titled = { title: string; line: string }
 
 export type Copy = {
-  // the language's own name, for the switch in the header
   langLabel: string
-  // what goes in <html lang="..."> and the tab title
   htmlLang: string
   documentTitle: string
   documentDescription: string
@@ -68,7 +60,8 @@ export type Copy = {
   university: string
   society: string
 
-  nav: { program: string; community: string; conference: string; events: string }
+  // the three pages, named once and used in the header, the doors and the tabs
+  pages: Record<string, { nav: string; title: string; line: string }>
 
   hero: {
     titleTop: string
@@ -78,16 +71,17 @@ export type Copy = {
     cta: string
   }
 
-  // keyed by the pillar's id in shared.ts
-  pillars: Record<string, PillarCopy>
+  doorsLabel: string
+
+  pillars: Record<string, Titled>
 
   conference: {
     eyebrow: string
     title: string
     line: string
-    // {year} is replaced with shared.conference.upcoming.year
     applyCta: string
     pastLabel: string
+    alts: Record<string, string>
   }
 
   industryDay: {
@@ -97,8 +91,26 @@ export type Copy = {
     alts: Record<string, string>
   }
 
-  // the course sequence, drawn from courses.ts
-  program: {
+  team: { eyebrow: string; title: string; line: string; alt: string }
+
+  gallery: { title: string; alts: Record<string, string> }
+
+  opportunities: {
+    eyebrow: string
+    title: string
+    line: string
+    cards: Record<string, { title: string; line: string; meta: string }>
+  }
+
+  built: {
+    eyebrow: string
+    title: string
+    line: string
+    groups: { title: string; names: string }[]
+    alts: Record<string, string>
+  }
+
+  degree: {
     eyebrow: string
     title: string
     line: string
@@ -115,40 +127,14 @@ export type Copy = {
     courseTitles?: Record<string, string>
   }
 
-  // other people's clubs, teams and competitions. one card, one link out.
-  community: {
-    eyebrow: string
-    title: string
-    line: string
-    cards: Record<string, { title: string; line: string; meta: string }>
-  }
-
-  // the companies around Ottawa, by what they build. no logos, no links.
-  industryHere: {
-    eyebrow: string
-    title: string
-    line: string
-    groups: { title: string; names: string }[]
-  }
-
   articles: {
     eyebrow: string
     title: string
-    line: string
     draftLabel: string
-    cards: Record<string, { title: string; line: string }>
+    cards: Record<string, Titled>
   }
-
-  // alts are keyed by the photo's id in shared.ts. they are read aloud by
-  // screen readers, so say what is in the picture.
-  gallery: { title: string; alts: Record<string, string> }
 
   events: { eyebrow: string; title: string; empty: string; subscribe: string }
 
-  join: {
-    title: string
-    line: string
-    cta: string
-    headerCta: string
-  }
+  join: { title: string; line: string; cta: string; headerCta: string }
 }

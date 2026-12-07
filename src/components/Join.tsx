@@ -18,7 +18,7 @@ export default function Join() {
   const { copy } = useLang()
 
   return (
-    <section id="join" className="relative overflow-hidden py-32 md:py-44">
+    <section id="join" className="relative overflow-hidden border-t border-line py-24 md:py-32">
       <CircuitField className="opacity-40" />
       <div className="bloom absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2" />
 

@@ -1,6 +1,7 @@
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
+import Section from './Section'
 import { asset } from '../lib/asset'
 
 // The strip moves on its own and stops when the pointer is on it. The photos
@@ -10,7 +11,7 @@ export default function Gallery() {
   const run = [...shared.gallery, ...shared.gallery]
 
   return (
-    <section className="py-24 md:py-36">
+    <Section>
       <div className="shell">
         <Reveal>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-none">
@@ -41,6 +42,6 @@ export default function Gallery() {
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

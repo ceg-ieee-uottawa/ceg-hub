@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
+import { shared } from '../content'
 import { useLang } from '../lib/lang'
+import { Link, useRoute } from '../lib/router'
 import { asset } from '../lib/asset'
 
 export default function Header() {
   const { copy, lang, setLang } = useLang()
+  const route = useRoute()
 
   // transparent over the hero, solid once we are past it
   const [stuck, setStuck] = useState(false)
@@ -15,23 +18,15 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // the anchors are structure, the labels are words. labels live in en.ts.
-  const items = [
-    { label: copy.nav.program, href: '#program' },
-    { label: copy.nav.community, href: '#community' },
-    { label: copy.nav.conference, href: '#conference' },
-    { label: copy.nav.events, href: '#events' },
-  ]
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        stuck ? 'border-b border-line bg-bg/85 backdrop-blur' : 'bg-transparent'
+        stuck || route !== '/' ? 'border-b border-line bg-bg/85 backdrop-blur' : 'bg-transparent'
       }`}
     >
       <div className="shell flex h-16 items-center justify-between gap-6">
         {/* the lockup from the posters: chip mark, then the name in small caps */}
-        <a href="#top" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img src={asset('/brand/logo.png')} alt="" className="h-9 w-9 rounded-md object-contain" />
           <span className="hidden font-display text-[0.7rem] uppercase leading-tight tracking-[0.22em] text-ink sm:block">
             {copy.shortName}
@@ -39,17 +34,19 @@ export default function Header() {
               {copy.society} &middot; {copy.university}
             </span>
           </span>
-        </a>
+        </Link>
 
-        <nav className="flex items-center gap-5 md:gap-7">
-          {items.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="hidden font-display text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink md:block"
+        <nav className="flex items-center gap-4 md:gap-7">
+          {shared.doors.map((door) => (
+            <Link
+              key={door.to}
+              to={door.to}
+              className={`hidden font-display text-xs uppercase tracking-[0.18em] transition-colors md:block ${
+                route === door.to ? 'text-brand' : 'text-muted hover:text-ink'
+              }`}
             >
-              {item.label}
-            </a>
+              {copy.pages[door.id].nav}
+            </Link>
           ))}
 
           <button
@@ -62,7 +59,9 @@ export default function Header() {
           </button>
 
           <a
-            href="#join"
+            href={shared.links.instagram}
+            target="_blank"
+            rel="noreferrer"
             className="rounded-sm bg-brand px-4 py-2 font-display text-xs uppercase tracking-[0.14em] text-ink transition-transform hover:scale-[1.05] sm:px-5"
           >
             <span className="hidden md:inline">{copy.join.headerCta}</span>

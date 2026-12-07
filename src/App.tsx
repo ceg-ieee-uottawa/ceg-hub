@@ -1,35 +1,30 @@
+import type { ReactElement } from 'react'
+import { useRoute } from './lib/router'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import Pillars from './components/Pillars'
-import Conference from './components/Conference'
-import IndustryDay from './components/IndustryDay'
-import Program from './components/Program'
-import Community from './components/Community'
-import IndustryHere from './components/IndustryHere'
-import Gallery from './components/Gallery'
-import Articles from './components/Articles'
-import Events from './components/Events'
-import Join from './components/Join'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import CommunityPage from './pages/CommunityPage'
+import OpportunitiesPage from './pages/OpportunitiesPage'
+import DegreePage from './pages/DegreePage'
 
-// The whole page, in the order a visitor meets it. Two halves: what we run,
-// then what being a computer engineer here means.
+// Four pages. Add one: write it, add a line here, and add its entry to
+// `pages` in en.ts and fr.ts. The header reads its own list from there.
+const pages: Record<string, () => ReactElement> = {
+  '/': Home,
+  '/community': CommunityPage,
+  '/opportunities': OpportunitiesPage,
+  '/degree': DegreePage,
+}
+
 export default function App() {
+  const route = useRoute()
+  const Page = pages[route] ?? Home
+
   return (
     <>
       <Header />
       <main>
-        <Hero />
-        <Pillars />
-        <Conference />
-        <IndustryDay />
-        <Program />
-        <Community />
-        <IndustryHere />
-        <Gallery />
-        <Articles />
-        <Events />
-        <Join />
+        <Page />
       </main>
       <Footer />
     </>

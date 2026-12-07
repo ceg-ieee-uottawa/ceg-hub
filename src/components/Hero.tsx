@@ -1,24 +1,20 @@
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import { asset } from '../lib/asset'
-import CircuitField from './CircuitField'
 
 export default function Hero() {
   const { copy } = useLang()
 
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* photo, then the scrims that let the type sit on top of it */}
+    <section id="top" className="relative flex min-h-[92svh] items-center overflow-hidden">
+      {/* photo, then the scrims that let the type sit on top of it. no traces
+          behind the title: they made the biggest words on the site look busy. */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-45"
+        className="absolute inset-0 bg-cover bg-center opacity-40"
         style={{ backgroundImage: `url(${asset(shared.hero.image)})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/90 via-bg/80 to-bg" />
-
-      {/* the board, and the bloom in the top right corner */}
-      <CircuitField className="opacity-70" />
-      <div className="bloom absolute -right-40 -top-40 h-[42rem] w-[42rem] opacity-90" />
-      <div className="dot-grid absolute bottom-24 left-0 h-40 w-40 opacity-25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-bg/92 via-bg/82 to-bg" />
+      <div className="bloom absolute -right-40 -top-40 h-[42rem] w-[42rem] opacity-80" />
 
       <div className="shell relative z-10 w-full">
         <p className="eyebrow mb-5">{copy.hero.eyebrow}</p>

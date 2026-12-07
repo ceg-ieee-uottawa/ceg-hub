@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
+import Section from './Section'
 import SectionTitle from './SectionTitle'
 
 // public/events.json is written at build time by scripts/fetch-luma.mjs,
@@ -30,7 +31,8 @@ export default function Events() {
   }, [])
 
   return (
-    <section id="events" className="shell py-24 md:py-36">
+    <Section id="events" band>
+      <div className="shell">
       <SectionTitle eyebrow={copy.events.eyebrow} title={copy.events.title} />
 
       {events && events.length > 0 ? (
@@ -77,6 +79,7 @@ export default function Events() {
       >
         {copy.events.subscribe}
       </a>
-    </section>
+      </div>
+    </Section>
   )
 }

@@ -4,11 +4,11 @@ import type { Course } from '../content/courses'
 import { fill } from '../content'
 import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
-import SectionTitle from './SectionTitle'
 
 // The faculty's sequence drawing, rebuilt from courses.ts so it can be
 // coloured, translated and clicked. Picking a course lights up everything it
-// needs behind it and everything that waits on it ahead.
+// needs behind it and everything that waits on it ahead. The page's own title
+// block sits above this, so this starts at the legend.
 
 const streamColour: Record<Course['stream'], string> = {
   ceg: 'border-brand/70 bg-brand/10',
@@ -26,9 +26,9 @@ const streamDot: Record<Course['stream'], string> = {
   other: 'bg-muted',
 }
 
-export default function Program() {
+export default function Degree() {
   const { copy } = useLang()
-  const p = copy.program
+  const p = copy.degree
   const [picked, setPicked] = useState<string | null>(null)
 
   const needs = picked ? ancestorsOf(picked) : null
@@ -47,12 +47,10 @@ export default function Program() {
   const title = (c: Course) => p.courseTitles?.[c.code] ?? c.title
 
   return (
-    <section id="program" className="py-24 md:py-36">
+    <section id="degree" className="pb-16 md:pb-24">
       <div className="shell">
-        <SectionTitle eyebrow={p.eyebrow} title={p.title} line={p.line} />
-
-        <Reveal delay={120}>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Reveal>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {Object.entries(p.streams).map(([key, label]) => (
               <span key={key} className="flex items-center gap-2 text-xs text-muted">
                 <span

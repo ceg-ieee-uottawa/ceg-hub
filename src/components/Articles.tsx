@@ -1,6 +1,7 @@
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
+import Section from './Section'
 import SectionTitle from './SectionTitle'
 
 // An entry with no href is a draft: it shows what we mean to write without
@@ -11,8 +12,9 @@ export default function Articles() {
   const a = copy.articles
 
   return (
-    <section id="articles" className="shell py-24 md:py-36">
-      <SectionTitle eyebrow={a.eyebrow} title={a.title} line={a.line} />
+    <Section id="articles" band>
+      <div className="shell">
+      <SectionTitle eyebrow={a.eyebrow} title={a.title} />
 
       <ul className="mt-12 divide-y divide-line border-y border-line">
         {shared.articles.map((item, i) => {
@@ -47,6 +49,7 @@ export default function Articles() {
           )
         })}
       </ul>
-    </section>
+      </div>
+    </Section>
   )
 }

@@ -1,6 +1,7 @@
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
+import Section from './Section'
 import { asset } from '../lib/asset'
 
 // three cards, picture first, six words of text. this is the atmosphere section.
@@ -8,7 +9,8 @@ export default function Pillars() {
   const { copy } = useLang()
 
   return (
-    <section id="community" className="shell py-24 md:py-36">
+    <Section id="what-we-run">
+      <div className="shell">
       <div className="grid gap-5 md:grid-cols-3">
         {shared.pillars.map((p, i) => {
           const words = copy.pillars[p.id]
@@ -41,6 +43,7 @@ export default function Pillars() {
           )
         })}
       </div>
-    </section>
+      </div>
+    </Section>
   )
 }
