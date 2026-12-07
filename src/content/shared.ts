@@ -104,15 +104,19 @@ export const shared: Shared = {
 
   // Other people run all of these, so we link and stop. Nothing here needs
   // touching when they change a date, a room or an executive.
-  // uODD has no public address we could confirm. Paste one in and the card
-  // becomes a link; until then it is a card that still says the club exists.
   opportunities: [
     {
       id: 'teams',
       image: '/opportunities/teams.jpg',
       href: 'https://www.uottawa.ca/faculty-engineering/student-hub/competitive-teams',
     },
-    { id: 'uodd', image: '/opportunities/uodd.jpg', href: '' },
+    {
+      id: 'uodd',
+      image: '/opportunities/uodd.jpg',
+      // a channel address: it opens for people already in the server. swap in
+      // an invite link and it works for everybody.
+      href: 'https://discord.com/channels/1307579156132921405/1307579156132921408',
+    },
     { id: 'fpga', image: '/opportunities/fpga.jpg', href: 'https://uottahack.ca/' },
   ],
 

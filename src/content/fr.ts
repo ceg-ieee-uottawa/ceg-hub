@@ -154,9 +154,9 @@ export const fr: Copy = {
         meta: 'Neuf équipes, recrutement en septembre',
       },
       uodd: {
-        title: 'uODD',
-        line: "Le club de conception numérique. Ateliers Verilog et FPGA, menés par des étudiants qui ont fait les mêmes cours un an avant toi.",
-        meta: 'Club',
+        title: "Club de conception numérique de l'Université d'Ottawa",
+        line: "Verilog et cartes FPGA, enseignés par des étudiants qui ont un an d'avance sur toi, sur un programme ouvert écrit avec Ciena et Synopsys.",
+        meta: 'Sur Discord',
       },
       riscv: {
         title: 'RISC-V Ottawa',
@@ -164,7 +164,7 @@ export const fr: Copy = {
         meta: 'Une rencontre chaque mois',
       },
       fpga: {
-        title: 'Défi FPGA',
+        title: 'Défi FPGA à uOttaHack',
         line: "Ross Video apporte du traitement vidéo en SystemVerilog à uOttaHack, avec ses propres ingénieurs comme mentors toute la fin de semaine.",
         meta: 'À uOttaHack, chaque janvier',
       },
@@ -221,7 +221,8 @@ export const fr: Copy = {
 
   articles: {
     eyebrow: 'Écrits',
-    title: 'Explications',
+    title: 'Blogue de génie informatique',
+    mark: 'Blogue',
     draftLabel: 'Brouillon',
     cards: {
       'why-verilog': {

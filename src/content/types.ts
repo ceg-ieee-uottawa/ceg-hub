@@ -163,6 +163,8 @@ export type Copy = {
   articles: {
     eyebrow: string
     title: string
+    // the word inside `title` that is set in red
+    mark: string
     draftLabel: string
     cards: Record<string, Titled>
   }

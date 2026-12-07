@@ -14,7 +14,7 @@ export default function Articles() {
   return (
     <Section id="articles" band>
       <div className="shell">
-      <SectionTitle eyebrow={a.eyebrow} title={a.title} />
+      <SectionTitle eyebrow={a.eyebrow} title={a.title} mark={a.mark} />
 
       <ul className="mt-12 divide-y divide-line border-y border-line">
         {shared.articles.map((item, i) => {

@@ -158,9 +158,9 @@ export const en: Copy = {
         meta: 'Nine teams, recruiting in September',
       },
       uodd: {
-        title: 'uODD',
-        line: 'The digital design club. Verilog and FPGA workshops, run by students who took the same courses a year before you.',
-        meta: 'Club',
+        title: 'uOttawa Digital Design Club',
+        line: 'Verilog and FPGA boards, taught by students a year ahead of you, on open curriculum written with Ciena and Synopsys.',
+        meta: 'On Discord',
       },
       riscv: {
         title: 'RISC-V Ottawa',
@@ -168,7 +168,7 @@ export const en: Copy = {
         meta: 'A meetup every month',
       },
       fpga: {
-        title: 'FPGA Challenge',
+        title: 'FPGA Challenge at uOttaHack',
         line: 'Ross Video brings video processing in SystemVerilog to uOttaHack, with their own engineers mentoring through the weekend.',
         meta: 'At uOttaHack, every January',
       },
@@ -225,7 +225,9 @@ export const en: Copy = {
 
   articles: {
     eyebrow: 'Writing',
-    title: 'Explainers',
+    title: 'Computer engineering blog',
+    // the word in the title that takes the red
+    mark: 'blog',
     draftLabel: 'Draft',
     cards: {
       'why-verilog': {
