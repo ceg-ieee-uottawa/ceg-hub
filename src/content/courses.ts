@@ -20,16 +20,17 @@ export type Course = {
   needs?: string[]
 }
 
-// the eight columns, in order, with the credit load the faculty prints
-export const terms: { id: Term; year: string; term: string; credits: string }[] = [
-  { id: 'y1f', year: '1', term: 'Fall', credits: '15' },
-  { id: 'y1w', year: '1', term: 'Winter', credits: '15' },
-  { id: 'y2f', year: '2', term: 'Fall', credits: '18' },
-  { id: 'y2w', year: '2', term: 'Winter', credits: '18' },
-  { id: 'y3f', year: '3', term: 'Fall', credits: '12 to 15' },
-  { id: 'y3w', year: '3', term: 'Winter', credits: '18 to 21' },
-  { id: 'y4f', year: '4', term: 'Fall', credits: '15' },
-  { id: 'y4w', year: '4', term: 'Winter', credits: '15' },
+// the eight columns, in order, with the credit load the faculty prints.
+// the term reads its name out of the content files, so it translates.
+export const terms: { id: Term; year: string; term: 'fall' | 'winter'; credits: string }[] = [
+  { id: 'y1f', year: '1', term: 'fall', credits: '15' },
+  { id: 'y1w', year: '1', term: 'winter', credits: '15' },
+  { id: 'y2f', year: '2', term: 'fall', credits: '18' },
+  { id: 'y2w', year: '2', term: 'winter', credits: '18' },
+  { id: 'y3f', year: '3', term: 'fall', credits: '12 to 15' },
+  { id: 'y3w', year: '3', term: 'winter', credits: '18 to 21' },
+  { id: 'y4f', year: '4', term: 'fall', credits: '15' },
+  { id: 'y4w', year: '4', term: 'winter', credits: '15' },
 ]
 
 export const courses: Course[] = [

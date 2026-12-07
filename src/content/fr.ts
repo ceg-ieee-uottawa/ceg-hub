@@ -45,6 +45,7 @@ export const fr: Copy = {
     title: 'Ce que le programme fait de toi',
     line: "Les circuits, puis l'architecture, puis une machine que tu as conçue toi-même. Chaque cours ici s'appuie sur le précédent.",
     hint: "Choisis un cours pour voir ce qu'il exige et ce qu'il ouvre.",
+    termNames: { fall: 'Automne', winter: 'Hiver' },
     yearLabel: 'Année {n}',
     creditsLabel: '{n} crédits',
     needsLabel: 'Exige',

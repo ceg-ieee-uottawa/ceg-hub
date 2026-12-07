@@ -77,7 +77,7 @@ export default function Program() {
                     {fill(p.yearLabel, { n: t.year })}
                   </p>
                   <p className="mt-1 flex items-baseline justify-between text-xs text-muted">
-                    <span>{t.term}</span>
+                    <span>{p.termNames[t.term]}</span>
                     <span>{fill(p.creditsLabel, { n: t.credits })}</span>
                   </p>
                 </div>

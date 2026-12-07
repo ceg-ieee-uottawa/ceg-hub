@@ -41,6 +41,7 @@ export const en: Copy = {
     title: 'What the degree makes you',
     line: 'Circuits, then architecture, then a machine you designed yourself. Every course here leans on the one before it.',
     hint: 'Pick a course to see what it needs and what it opens.',
+    termNames: { fall: 'Fall', winter: 'Winter' },
     yearLabel: 'Year {n}',
     creditsLabel: '{n} credits',
     needsLabel: 'Needs',

@@ -103,6 +103,7 @@ export type Copy = {
     title: string
     line: string
     hint: string
+    termNames: { fall: string; winter: string }
     yearLabel: string // {n} is the year number
     creditsLabel: string // {n} is the credit count
     needsLabel: string
