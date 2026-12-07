@@ -29,15 +29,33 @@ export default function Carousel({
   const track = useRef<HTMLDivElement>(null)
   const settle = useRef<number>(0)
   const [paused, setPaused] = useState(false)
+  const [inView, setInView] = useState(false)
   const [at, setAt] = useState(0)
   const run = [...slides, ...slides, ...slides]
 
+  const home = useCallback(() => {
+    const el = track.current
+    if (el) el.scrollLeft = el.scrollWidth / 3
+  }, [])
+
   // start on the first picture of the middle copy, every load
+  useEffect(home, [home, slides.length])
+
+  // and whenever it goes off screen, so it is back at the first picture the
+  // next time somebody scrolls down to it. it only runs while it is in view.
   useEffect(() => {
     const el = track.current
     if (!el) return
-    el.scrollLeft = el.scrollWidth / 3
-  }, [slides.length])
+    const eye = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting)
+        if (!entry.isIntersecting) home()
+      },
+      { threshold: 0.35 },
+    )
+    eye.observe(el)
+    return () => eye.disconnect()
+  }, [home])
 
   const step = useCallback((by: number) => {
     const el = track.current
@@ -79,10 +97,10 @@ export default function Carousel({
   }, [slides.length])
 
   useEffect(() => {
-    if (paused || slides.length < 2) return
+    if (paused || !inView || slides.length < 2) return
     const timer = setInterval(() => step(1), interval)
     return () => clearInterval(timer)
-  }, [paused, step, interval, slides.length])
+  }, [paused, inView, step, interval, slides.length])
 
   const arrow =
     'absolute top-1/2 z-10 -translate-y-1/2 rounded-sm border border-line bg-bg/75 px-4 py-6 font-display text-lg text-ink opacity-0 backdrop-blur transition-all hover:border-brand hover:text-brand group-hover:opacity-100 focus-visible:opacity-100'

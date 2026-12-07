@@ -20,7 +20,7 @@ export default function PageHead({ title, line }: { title: string; line: string 
 
       <div className="shell relative z-10 pb-16 pt-32 md:pb-20 md:pt-40">
         <Reveal>
-          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,6.5vw,5rem)] font-bold leading-[0.95]">
+          <h1 className="max-w-4xl font-display text-[clamp(2.1rem,5.5vw,4.25rem)] font-semibold leading-[1.02]">
             {title}
           </h1>
           <div className="title-rule mt-6" />

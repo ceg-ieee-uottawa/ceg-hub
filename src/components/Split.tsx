@@ -1,0 +1,64 @@
+import type { ReactNode } from 'react'
+import Reveal from './Reveal'
+import Section from './Section'
+
+// A section in two columns, the words on one side and the picture on the
+// other, with one column dropped lower than the other so the page zigzags
+// down instead of stacking into even rows. `flip` puts the words first.
+//
+// The picture carries an offset red outline behind it, the way the posters
+// do. It is decoration, so it is hidden from screen readers.
+export default function Split({
+  id,
+  band,
+  flip = false,
+  eyebrow,
+  title,
+  line,
+  media,
+  below,
+}: {
+  id?: string
+  band?: boolean
+  flip?: boolean
+  eyebrow: string
+  title: string
+  line: string
+  media: ReactNode
+  below?: ReactNode
+}) {
+  const words = (
+    <Reveal delay={flip ? 0 : 120}>
+      <div className={flip ? '' : 'md:pt-20'}>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-4 font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">
+          {title}
+        </h2>
+        <div className="title-rule mt-5" />
+        <p className="mt-5 max-w-md text-muted">{line}</p>
+        {below}
+      </div>
+    </Reveal>
+  )
+
+  const picture = (
+    <Reveal delay={flip ? 120 : 0}>
+      <div className={`relative ${flip ? 'md:pt-20' : ''}`}>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-sm border border-brand/35"
+        />
+        <div className="relative">{media}</div>
+      </div>
+    </Reveal>
+  )
+
+  return (
+    <Section id={id} band={band}>
+      <div className="shell grid gap-12 md:grid-cols-2 md:items-start">
+        {flip ? words : picture}
+        {flip ? picture : words}
+      </div>
+    </Section>
+  )
+}

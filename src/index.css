@@ -11,8 +11,15 @@
     @apply bg-bg text-ink antialiased;
     font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
   }
-  /* the posters set every heading in condensed uppercase */
-  h1, h2, h3 { font-family: Oswald, system-ui, sans-serif; text-transform: uppercase; }
+  /* the posters set every heading in condensed uppercase. condensed capitals
+     close up on each other, so they get a little tracking back and a line
+     height over 1: without both, a long heading reads as one block of strokes. */
+  h1, h2, h3 {
+    font-family: Oswald, system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.018em;
+    word-spacing: 0.06em;
+  }
   ::selection { background: hsl(var(--brand) / 0.35); }
 }
 

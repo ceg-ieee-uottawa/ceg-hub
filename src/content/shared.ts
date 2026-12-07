@@ -52,9 +52,11 @@ export const shared: Shared = {
   // the address of the site that was built for it.
   conference: {
     upcoming: { year: '2027', href: '' },
-    past: [{ year: '2026', href: 'https://www.cec-uottawa.ca/' }],
-    // the whole set from the last edition. add a file and a line and the
-    // carousel grows with it.
+    // the 2026 site is served from the chapter's own repository. cec-uottawa.ca
+    // is rented and the lease runs out, so the address that outlives it is the
+    // github one. for that to hold, the custom domain has to come off the
+    // cec-webpage Pages settings, or this link redirects to a dead name.
+    past: [{ year: '2026', href: 'https://ceg-ieee-uottawa.github.io/cec-webpage/' }],
     // the whole set from the last edition, in the order they sit in the
     // folder. add a file and a line and the carousel grows with it.
     photos: [
@@ -74,10 +76,10 @@ export const shared: Shared = {
 
   industryDay: {
     photos: [
+      { id: 'mural', src: '/industry-day/04.jpg' },
       { id: 'room', src: '/industry-day/01.jpg' },
       { id: 'rover', src: '/industry-day/02.jpg' },
       { id: 'drone', src: '/industry-day/03.jpg' },
-      { id: 'mural', src: '/industry-day/04.jpg' },
       { id: 'banner', src: '/industry-day/05.jpg' },
       { id: 'demo', src: '/industry-day/06.jpg' },
     ],

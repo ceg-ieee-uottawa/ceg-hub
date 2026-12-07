@@ -173,7 +173,7 @@ export const fr: Copy = {
 
   built: {
     eyebrow: 'Kanata Nord',
-    title: "Ce qui se bâtit à Ottawa",
+    title: "Les entreprises de matériel au coeur d'Ottawa",
     line: "Le plus grand parc technologique du pays est à un trajet d'autobus du campus, et la majeure partie est du génie informatique.",
     groups: {
       optical: {

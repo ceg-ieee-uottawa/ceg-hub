@@ -35,7 +35,7 @@ export default function Gallery() {
     <Section>
       <div className="shell">
         <Reveal>
-          <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-none">
+          <h2 className="font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">
             {copy.gallery.title}
           </h2>
           <div className="title-rule mt-5" />

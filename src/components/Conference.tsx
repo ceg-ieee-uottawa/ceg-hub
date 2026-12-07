@@ -1,9 +1,7 @@
 import { fill, shared } from '../content'
 import { useLang } from '../lib/lang'
 import Carousel from './Carousel'
-import Reveal from './Reveal'
-import Section from './Section'
-import SectionTitle from './SectionTitle'
+import Split from './Split'
 
 // One edition a year. The current one takes the button, the finished ones
 // become a row of years, each linking to the site built for it.
@@ -14,36 +12,30 @@ export default function Conference() {
   const applyHref = upcoming.href || shared.links.luma
 
   return (
-    <Section id="conference">
-      <div className="shell">
-        <SectionTitle eyebrow={c.eyebrow} title={c.title} line={c.line} />
-
-        {/* the pictures come before the words about applying, because they
-            are what tells somebody whether they want to be in the room */}
-        <Reveal delay={120}>
-          <div className="mt-10 max-w-2xl">
-            <Carousel slides={photos} alts={c.alts} />
-          </div>
-        </Reveal>
-
-        <Reveal delay={180}>
-          <div className="mt-10 flex flex-col items-start gap-6 border-y border-line py-8 sm:flex-row sm:items-center sm:justify-between">
-            <span className="font-display text-[clamp(2.5rem,9vw,6rem)] font-bold leading-none">
+    <Split
+      id="conference"
+      flip
+      eyebrow={c.eyebrow}
+      title={c.title}
+      line={c.line}
+      media={<Carousel slides={photos} alts={c.alts} />}
+      below={
+        <>
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+            <span className="font-display text-[clamp(2rem,6vw,3.5rem)] font-bold leading-none">
               CEC <span className="text-brand">{upcoming.year}</span>
             </span>
             <a
               href={applyHref}
               target="_blank"
               rel="noreferrer"
-              className="rounded-sm bg-brand px-8 py-4 font-display text-sm uppercase tracking-[0.2em] text-ink transition-transform hover:scale-[1.04]"
+              className="rounded-sm bg-brand px-7 py-3.5 font-display text-sm uppercase tracking-[0.2em] text-ink transition-transform hover:scale-[1.04]"
             >
               {fill(c.applyCta, { year: upcoming.year })}
             </a>
           </div>
-        </Reveal>
 
-        <Reveal delay={240}>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6">
             <span className="eyebrow">{c.pastLabel}</span>
             {past.map((edition) => (
               <a
@@ -60,8 +52,8 @@ export default function Conference() {
               </a>
             ))}
           </div>
-        </Reveal>
-      </div>
-    </Section>
+        </>
+      }
+    />
   )
 }

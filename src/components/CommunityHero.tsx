@@ -23,7 +23,7 @@ export default function CommunityHero() {
       <div className="shell relative z-10 w-full pb-16 pt-40 md:pb-24">
         <Reveal>
           <p className="eyebrow mb-5">{h.eyebrow}</p>
-          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,7vw,5.5rem)] font-bold leading-[0.92]">
+          <h1 className="max-w-4xl font-display text-[clamp(2.1rem,5.8vw,4.5rem)] font-semibold leading-[1.02]">
             {h.title}
           </h1>
           <div className="title-rule mt-6" />

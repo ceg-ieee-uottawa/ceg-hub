@@ -177,7 +177,7 @@ export const en: Copy = {
 
   built: {
     eyebrow: 'Kanata North',
-    title: 'What gets built in Ottawa',
+    title: 'Hardware companies in the heart of Ottawa',
     line: 'The largest technology park in the country is a bus ride from campus, and most of it is computer engineering.',
     groups: {
       optical: {

@@ -29,7 +29,7 @@ export default function Team() {
         <Reveal delay={120}>
           <div className="md:pt-20">
             <p className="eyebrow">{t.eyebrow}</p>
-            <h2 className="mt-4 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-[0.95]">
+            <h2 className="mt-4 font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">
               {t.title}
             </h2>
             <div className="title-rule mt-5" />

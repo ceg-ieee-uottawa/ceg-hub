@@ -14,7 +14,7 @@ export default function SectionTitle({
   return (
     <Reveal>
       {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-      <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-[0.9]">{title}</h2>
+      <h2 className="font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">{title}</h2>
       <div className="title-rule mt-5" />
       {line && <p className="mt-5 max-w-md text-balance text-muted">{line}</p>}
     </Reveal>
