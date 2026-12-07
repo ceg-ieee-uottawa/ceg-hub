@@ -10,10 +10,10 @@ export default function Hero() {
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
       {/* photo, then the scrims that let the type sit on top of it */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-70"
+        className="absolute inset-0 bg-cover bg-center opacity-45"
         style={{ backgroundImage: `url(${asset(shared.hero.image)})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/85 via-bg/70 to-bg" />
+      <div className="absolute inset-0 bg-gradient-to-b from-bg/90 via-bg/80 to-bg" />
 
       {/* the board, and the bloom in the top right corner */}
       <CircuitField className="opacity-70" />

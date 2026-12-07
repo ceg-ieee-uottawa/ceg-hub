@@ -26,6 +26,17 @@ export type PhotoRef = {
 
 export type Edition = { year: string; href: string }
 
+export type LinkCard = {
+  id: string
+  href: string // empty renders the card without a link
+}
+
+export type ArticleRef = {
+  id: string
+  href: string // empty marks it as a draft and greys the card out
+  date: string // yyyy-mm-dd, or empty while it is a draft
+}
+
 export type Shared = {
   links: { instagram: string; linkedin: string; luma: string }
   hero: { image: string }
@@ -34,8 +45,10 @@ export type Shared = {
     upcoming: { year: string; href: string }
     past: Edition[]
   }
-  industryDay: { video: string; poster: string }
+  industryDay: { photos: PhotoRef[] }
   gallery: PhotoRef[]
+  community: LinkCard[]
+  articles: ArticleRef[]
 }
 
 // ---------- copy: one of these per language ----------
@@ -55,7 +68,7 @@ export type Copy = {
   university: string
   society: string
 
-  nav: { community: string; conference: string; events: string }
+  nav: { program: string; community: string; conference: string; events: string }
 
   hero: {
     titleTop: string
@@ -81,8 +94,48 @@ export type Copy = {
     eyebrow: string
     title: string
     line: string
-    soundOn: string
-    soundOff: string
+    alts: Record<string, string>
+  }
+
+  // the course sequence, drawn from courses.ts
+  program: {
+    eyebrow: string
+    title: string
+    line: string
+    hint: string
+    yearLabel: string // {n} is the year number
+    creditsLabel: string // {n} is the credit count
+    needsLabel: string
+    opensLabel: string
+    clearLabel: string
+    streams: Record<string, string>
+    // official course names are English in the calendar. Add an entry here to
+    // override one in this language; anything missing falls back to English.
+    courseTitles?: Record<string, string>
+  }
+
+  // other people's clubs, teams and competitions. one card, one link out.
+  community: {
+    eyebrow: string
+    title: string
+    line: string
+    cards: Record<string, { title: string; line: string; meta: string }>
+  }
+
+  // the companies around Ottawa, by what they build. no logos, no links.
+  industryHere: {
+    eyebrow: string
+    title: string
+    line: string
+    groups: { title: string; names: string }[]
+  }
+
+  articles: {
+    eyebrow: string
+    title: string
+    line: string
+    draftLabel: string
+    cards: Record<string, { title: string; line: string }>
   }
 
   // alts are keyed by the photo's id in shared.ts. they are read aloud by

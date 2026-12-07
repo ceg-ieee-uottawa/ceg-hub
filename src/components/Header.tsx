@@ -17,6 +17,7 @@ export default function Header() {
 
   // the anchors are structure, the labels are words. labels live in en.ts.
   const items = [
+    { label: copy.nav.program, href: '#program' },
     { label: copy.nav.community, href: '#community' },
     { label: copy.nav.conference, href: '#conference' },
     { label: copy.nav.events, href: '#events' },
@@ -54,7 +55,8 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'fr' : 'en')}
-            className="font-display text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
+            aria-label={lang === 'en' ? 'Passer au français' : 'Switch to English'}
+            className="rounded-sm border border-line px-2.5 py-1 font-display text-[0.65rem] uppercase tracking-[0.14em] text-muted transition-colors hover:border-brand hover:text-brand"
           >
             {lang === 'en' ? 'FR' : 'EN'}
           </button>

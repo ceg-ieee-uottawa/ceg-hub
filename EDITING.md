@@ -85,7 +85,7 @@ Rebuilding is what refreshes the events, so the deploy wants a scheduled run.
 **Every push to `main` builds and deploys to GitHub Pages**, and a nightly run
 refreshes the events.
 
-The site is served from `/cegsc-hub/`, which is why paths out of `public/` go
+The site is served from `/ceg-hub/`, which is why paths out of `public/` go
 through `asset()` in `src/lib/asset.ts`. Give the site a domain of its own and
 `BASE=/ npm run build` is the only change.
 

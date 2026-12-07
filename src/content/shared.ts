@@ -27,10 +27,13 @@ export const shared: Shared = {
     past: [{ year: '2026', href: 'https://www.cec-uottawa.ca/' }],
   },
 
-  // put the file in public/video/. mp4, h.264, under about 20 MB if you can.
+  // three pictures from the day. ids tie to the alt text in en.ts and fr.ts.
   industryDay: {
-    video: '/video/industry-day.mp4',
-    poster: '/video/industry-day-poster.jpg',
+    photos: [
+      { id: 'demo', src: '/industry-day/01.jpg' },
+      { id: 'room', src: '/industry-day/02.jpg' },
+      { id: 'rover', src: '/industry-day/03.jpg' },
+    ],
   },
 
   // drop files in public/gallery/ and add a line each, then write the alt
@@ -43,5 +46,24 @@ export const shared: Shared = {
     { id: 'industry-booths', src: '/gallery/04.jpg' },
     { id: 'industry-talk', src: '/gallery/05.jpg' },
     { id: 'community', src: '/gallery/06.jpg' },
+  ],
+
+  // Other people run all of these, so we link and stop. Nothing here needs
+  // touching when they change a date, a room or an executive.
+  // uODD has no public address we could confirm. Paste one in and the card
+  // becomes a link; until then it is a card that still says the club exists.
+  community: [
+    { id: 'uodd', href: '' },
+    { id: 'riscv', href: 'https://riscvottawa.ca/' },
+    { id: 'teams', href: 'https://www.uottawa.ca/faculty-engineering/student-hub/competitive-teams' },
+    { id: 'uottahack', href: 'https://uottahack.ca/' },
+  ],
+
+  // An article is worth writing when it is still true in three years. Give it
+  // an href and a date and it stops being a draft.
+  articles: [
+    { id: 'why-verilog', href: '', date: '' },
+    { id: 'what-ceg-is', href: '', date: '' },
+    { id: 'first-fpga', href: '', date: '' },
   ],
 }
