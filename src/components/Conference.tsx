@@ -1,6 +1,6 @@
 import { fill, shared } from '../content'
 import { useLang } from '../lib/lang'
-import { asset } from '../lib/asset'
+import Carousel from './Carousel'
 import Reveal from './Reveal'
 import Section from './Section'
 import SectionTitle from './SectionTitle'
@@ -21,17 +21,8 @@ export default function Conference() {
         {/* the pictures come before the words about applying, because they
             are what tells somebody whether they want to be in the room */}
         <Reveal delay={120}>
-          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {photos.map((photo) => (
-              <figure key={photo.id} className="overflow-hidden rounded-sm border border-line">
-                <img
-                  src={asset(photo.src)}
-                  alt={c.alts[photo.id] ?? ''}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover opacity-85 transition duration-700 hover:scale-105 hover:opacity-100"
-                />
-              </figure>
-            ))}
+          <div className="mt-10">
+            <Carousel slides={photos} alts={c.alts} />
           </div>
         </Reveal>
 

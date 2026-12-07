@@ -1,0 +1,10 @@
+The four pictures in this folder come from Unsplash, under the Unsplash
+License, which allows use without permission or credit. The credit is here
+anyway so the sourcing can be checked.
+
+optical.jpg    unsplash.com/photos/4d10fa4b0492
+broadcast.jpg  unsplash.com/photos/ec94ef00ce2a
+embedded.jpg   unsplash.com/photos/bdd631490fcb
+chips.jpg      unsplash.com/photos/c17d41830450
+
+Every other photograph on the site is the chapter's own.

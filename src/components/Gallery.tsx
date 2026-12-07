@@ -1,14 +1,35 @@
+import { useEffect, useRef, useState } from 'react'
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
+import { asset } from '../lib/asset'
 import Reveal from './Reveal'
 import Section from './Section'
-import { asset } from '../lib/asset'
 
-// The strip moves on its own and stops when the pointer is on it. The photos
-// are listed twice so the loop has no seam.
+// The strip creeps along on its own and stops the moment the pointer lands on
+// it, and then it is an ordinary scroller: wheel it, drag it, flick it. The
+// photos are listed twice so the loop has no seam.
 export default function Gallery() {
   const { copy } = useLang()
+  const track = useRef<HTMLDivElement>(null)
+  const [paused, setPaused] = useState(false)
   const run = [...shared.gallery, ...shared.gallery]
+
+  useEffect(() => {
+    const el = track.current
+    if (!el || paused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    const tick = () => {
+      // half the track is one full copy of the photos, so wrapping there is
+      // invisible
+      const half = el.scrollWidth / 2
+      el.scrollLeft = el.scrollLeft >= half ? el.scrollLeft - half : el.scrollLeft + 0.5
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [paused])
 
   return (
     <Section>
@@ -21,12 +42,19 @@ export default function Gallery() {
         </Reveal>
       </div>
 
-      <div className="group relative mt-12 overflow-hidden">
+      <div
+        className="relative mt-10"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
         {/* the edges fade so the strip reads as endless */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-bg to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-bg to-transparent" />
 
-        <div className="flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused]">
+        <div
+          ref={track}
+          className="flex gap-4 overflow-x-auto px-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {run.map((photo, i) => (
             <figure
               key={i}
@@ -34,9 +62,10 @@ export default function Gallery() {
             >
               <img
                 src={asset(photo.src)}
-                alt={copy.gallery.alts[photo.id] ?? ''}
+                alt={i < shared.gallery.length ? (copy.gallery.alts[photo.id] ?? '') : ''}
                 loading="lazy"
-                className="h-full w-full object-cover opacity-85 transition duration-700 hover:scale-105 hover:opacity-100"
+                draggable={false}
+                className="h-full w-full object-cover opacity-85 transition duration-700 hover:opacity-100"
               />
             </figure>
           ))}

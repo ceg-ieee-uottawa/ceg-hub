@@ -29,7 +29,7 @@ export const en: Copy = {
     opportunities: {
       nav: 'Opportunities',
       title: 'Teams, clubs and competitions',
-      line: 'A rover, a submarine, a rocket, an FPGA challenge over one weekend. None of it is ours, and all of it is open to you.',
+      line: 'A rover, a submarine, a rocket, an FPGA challenge over one weekend.',
     },
     degree: {
       nav: 'Degree',
@@ -41,25 +41,52 @@ export const en: Copy = {
   hero: {
     titleTop: 'Computer',
     titleBottom: 'Engineering',
-    eyebrow: 'IEEE · University of Ottawa',
+    eyebrow: 'uOttawa',
     line: 'Built by engineers, for engineers.',
     cta: 'Join us',
   },
 
   doorsLabel: 'Start here',
 
-  pillars: {
-    workshops: {
-      title: 'Workshops',
-      line: 'Verilog and FPGA boards, taught from the gate up.',
-    },
-    conference: {
-      title: 'Computer Engineering Conference',
-      line: 'Half a day of engineers saying what the job turned out to be.',
-    },
-    industry: {
-      title: 'Industry Day',
-      line: 'The companies that hire us, on campus, for an afternoon.',
+  communityHero: {
+    eyebrow: 'Kanata North to campus',
+    title: 'A computer engineer builds the layer nobody sees',
+    line: 'The board under the screen, the logic inside the chip, the code that runs before an operating system does. Four years of it here, and a city that hires for it twenty minutes up the highway.',
+    alt: 'Lit optical fibre, the strands spreading out of the bundle',
+  },
+
+  workshops: {
+    eyebrow: 'Every term',
+    title: 'Workshops',
+    line: 'Verilog and FPGA boards, taught from the gate up by students who took the same courses a year earlier. Nobody is expected to arrive knowing it.',
+    alt: 'A student at a laptop with an FPGA board wired on the desk',
+  },
+
+  riscv: {
+    eyebrow: 'Every month',
+    title: 'RISC-V Ottawa',
+    line: 'A feature talk, project updates, and people who design silicon for a living in the same room as undergraduates. We run it with the Ottawa RISC-V community, and anyone can walk in.',
+    alt: 'The poster for a RISC-V Ottawa meetup',
+    site: 'riscvottawa.ca',
+    luma: 'Next meetup',
+    linkedin: 'LinkedIn',
+  },
+
+  faculty: {
+    eyebrow: 'Who teaches it',
+    title: 'The bosses of CEG',
+    line: 'Two names worth knowing before you pick a fourth year project.',
+    people: {
+      bolic: {
+        name: 'Miodrag Bolić',
+        role: 'Professor, School of Electrical Engineering and Computer Science',
+        line: 'He has been teaching computer architecture here since 2004 and runs two research groups at once, one on the hardware and one on medical devices. His lab measures heart rate and blood pressure without touching anybody, using radar and a camera. If a course of yours explains how a processor is actually built, the trail leads back to him.',
+      },
+      abielmona: {
+        name: 'Rami Abielmona',
+        role: 'Adjunct professor, and Vice President of Research and Engineering at Larus Technologies',
+        line: 'He did his doctorate in this building and then went and built a company research arm, where his teams put machine learning on live sensor feeds and tell somebody what to do about what they see. He comes back to teach, which means his examples are the thing he did at work that month.',
+      },
     },
   },
 
@@ -71,9 +98,16 @@ export const en: Copy = {
     pastLabel: 'Past years',
     alts: {
       balloons: 'The CEC letters in balloons above a full auditorium',
+      stage: 'A speaker on stage with the room filled behind him',
       failure: 'A speaker in front of a slide reading failure',
+      ml: 'A slide on machine learning in front of a seated audience',
       tables: 'Students around a table with laptops open',
-      seats: 'A student filming the stage from the seats',
+      hall: 'The lecture hall filling up before the first talk',
+      talking: 'Two attendees talking between sessions',
+      audience: 'The audience from the stage, hands up',
+      filming: 'A student filming the stage from the seats',
+      grad: 'A speaker taking questions after a talk',
+      wafer: 'A silicon wafer passed around the front row',
     },
   },
 
@@ -96,6 +130,7 @@ export const en: Copy = {
     title: 'Built by students',
     line: 'An executive of undergraduates runs every event on this page. The roles turn over each spring, and the applications go out on Instagram.',
     alt: 'The chapter executive on the stairs',
+    posterAlt: 'The poster calling for the next executive',
   },
 
   gallery: {
@@ -142,16 +177,27 @@ export const en: Copy = {
     eyebrow: 'Kanata North',
     title: 'What gets built in Ottawa',
     line: 'The largest technology park in the country is a bus ride from campus, and most of it is computer engineering.',
-    groups: [
-      { title: 'Optical networking', names: 'Ciena, Nokia, Ranovus' },
-      { title: 'Broadcast hardware', names: 'Ross Video' },
-      { title: 'Embedded systems', names: 'BlackBerry QNX, Ribbon' },
-      { title: 'Chip design tools', names: 'Synopsys' },
-    ],
-    alts: {
-      wafer: 'A microscope over a circuit board',
-      rack: 'Instruments and monitors on a lab bench',
-      bench: 'Two students probing a circuit on a bench',
+    groups: {
+      optical: {
+        title: 'Optical networking',
+        names: 'Ciena, Nokia, Ranovus',
+        alt: 'Fibre strands lit up inside a patch panel',
+      },
+      broadcast: {
+        title: 'Broadcast hardware',
+        names: 'Ross Video',
+        alt: 'A broadcast control surface with its faders and monitors',
+      },
+      embedded: {
+        title: 'Embedded systems',
+        names: 'BlackBerry QNX, Ribbon',
+        alt: 'A microcontroller board wired on a bench',
+      },
+      chips: {
+        title: 'Chip design tools',
+        names: 'Synopsys',
+        alt: 'A silicon die under magnification',
+      },
     },
   },
 
@@ -200,6 +246,12 @@ export const en: Copy = {
     title: 'What is next',
     empty: 'Nothing scheduled right now.',
     subscribe: 'Subscribe to the calendar',
+  },
+
+  carousel: {
+    prev: 'Previous picture',
+    next: 'Next picture',
+    dot: 'Picture {n}',
   },
 
   join: {

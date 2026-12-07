@@ -1,27 +1,27 @@
-import PageHead from '../components/PageHead'
-import Pillars from '../components/Pillars'
+import CommunityHero from '../components/CommunityHero'
+import Gallery from '../components/Gallery'
+import Team from '../components/Team'
+import Events from '../components/Events'
+import Workshops from '../components/Workshops'
 import Conference from '../components/Conference'
 import IndustryDay from '../components/IndustryDay'
-import Team from '../components/Team'
-import Gallery from '../components/Gallery'
-import Events from '../components/Events'
+import RiscV from '../components/RiscV'
 import Join from '../components/Join'
-import { useLang } from '../lib/lang'
 
-// Everything the chapter itself does, and the people who do it.
+// Everything the chapter does and everyone who does it, in the order a
+// stranger needs it: the work first, then the people, then what is next, then
+// the four things we run.
 export default function CommunityPage() {
-  const { copy } = useLang()
-  const page = copy.pages.community
-
   return (
     <>
-      <PageHead title={page.title} line={page.line} />
-      <Pillars />
+      <CommunityHero />
+      <Gallery />
+      <Team />
+      <Events />
+      <Workshops />
       <Conference />
       <IndustryDay />
-      <Team />
-      <Gallery />
-      <Events />
+      <RiscV />
       <Join />
     </>
   )

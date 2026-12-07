@@ -25,7 +25,7 @@ export const fr: Copy = {
     opportunities: {
       nav: 'Occasions',
       title: 'Équipes, clubs et concours',
-      line: "Un rover, un sous-marin, une fusée, un défi FPGA en une fin de semaine. Rien de tout cela n'est à nous, et tout t'est ouvert.",
+      line: 'Un rover, un sous-marin, une fusée, un défi FPGA en une fin de semaine.',
     },
     degree: {
       nav: 'Programme',
@@ -37,25 +37,52 @@ export const fr: Copy = {
   hero: {
     titleTop: 'Génie',
     titleBottom: 'informatique',
-    eyebrow: "IEEE · Université d'Ottawa",
+    eyebrow: 'uOttawa',
     line: 'Bâti par des ingénieurs, pour des ingénieurs.',
     cta: 'Rejoins-nous',
   },
 
   doorsLabel: 'Commence ici',
 
-  pillars: {
-    workshops: {
-      title: 'Ateliers',
-      line: 'Verilog et cartes FPGA, à partir de la porte logique.',
-    },
-    conference: {
-      title: 'Colloque de génie informatique',
-      line: "Une demi-journée d'ingénieurs qui disent ce que le métier s'est avéré être.",
-    },
-    industry: {
-      title: "Journée de l'industrie",
-      line: 'Les entreprises qui nous embauchent, sur le campus, un après-midi.',
+  communityHero: {
+    eyebrow: 'De Kanata Nord au campus',
+    title: "Un ingénieur informatique construit la couche que personne ne voit",
+    line: "La carte sous l'écran, la logique dans la puce, le code qui tourne avant même le système d'exploitation. Quatre ans de cela ici, et une ville qui embauche pour cela à vingt minutes de route.",
+    alt: 'De la fibre optique allumée, les brins qui sortent du faisceau',
+  },
+
+  workshops: {
+    eyebrow: 'Chaque session',
+    title: 'Ateliers',
+    line: "Verilog et cartes FPGA, à partir de la porte logique, enseignés par des étudiants qui ont suivi les mêmes cours un an plus tôt. Personne n'est censé arriver en sachant déjà.",
+    alt: "Un étudiant devant un portable, une carte FPGA câblée sur le bureau",
+  },
+
+  riscv: {
+    eyebrow: 'Chaque mois',
+    title: 'RISC-V Ottawa',
+    line: "Une conférence vedette, des nouvelles des projets, et des gens qui conçoivent du silicium pour gagner leur vie dans la même salle que des étudiants. Nous l'organisons avec la communauté RISC-V d'Ottawa, et tout le monde peut entrer.",
+    alt: "L'affiche d'une rencontre RISC-V Ottawa",
+    site: 'riscvottawa.ca',
+    luma: 'Prochaine rencontre',
+    linkedin: 'LinkedIn',
+  },
+
+  faculty: {
+    eyebrow: 'Qui enseigne',
+    title: 'Les patrons du GI',
+    line: 'Deux noms à connaître avant de choisir un projet de quatrième année.',
+    people: {
+      bolic: {
+        name: 'Miodrag Bolić',
+        role: "Professeur, École de science informatique et de génie électrique",
+        line: "Il enseigne l'architecture des ordinateurs ici depuis 2004 et dirige deux groupes de recherche à la fois, un sur le matériel et un sur les dispositifs médicaux. Son laboratoire mesure le rythme cardiaque et la pression artérielle sans toucher personne, avec un radar et une caméra. Si un de tes cours explique comment un processeur est réellement construit, la piste remonte jusqu'à lui.",
+      },
+      abielmona: {
+        name: 'Rami Abielmona',
+        role: "Professeur auxiliaire, et vice-président recherche et ingénierie chez Larus Technologies",
+        line: "Il a fait son doctorat dans ce pavillon, puis il est allé bâtir le bras de recherche d'une entreprise, où ses équipes posent de l'apprentissage automatique sur des flux de capteurs en direct et disent quoi faire de ce qu'ils voient. Il revient enseigner, ce qui veut dire que ses exemples sont ce qu'il a fait au travail ce mois-là.",
+      },
     },
   },
 
@@ -66,6 +93,14 @@ export const fr: Copy = {
     applyCta: 'Postuler au colloque {year}',
     pastLabel: 'Années passées',
     alts: {
+      stage: "Un conférencier sur scène, la salle pleine derrière lui",
+      ml: "Une diapositive sur l'apprentissage automatique devant la salle",
+      hall: "L'amphithéâtre qui se remplit avant la première conférence",
+      talking: 'Deux participants qui discutent entre les séances',
+      audience: 'La salle vue de la scène, des mains levées',
+      filming: "Une étudiante qui filme la scène depuis les gradins",
+      grad: 'Un conférencier qui répond aux questions après sa présentation',
+      wafer: 'Une galette de silicium passée au premier rang',
       balloons: 'Les lettres CEC en ballons au-dessus de la salle pleine',
       failure: "Un conférencier devant une diapositive où on lit failure",
       tables: 'Des étudiants autour d\'une table, portables ouverts',
@@ -92,6 +127,7 @@ export const fr: Copy = {
     title: 'Bâti par des étudiants',
     line: "Un exécutif de premier cycle mène chaque événement de cette page. Les postes changent chaque printemps, et les candidatures passent par Instagram.",
     alt: "L'exécutif du chapitre dans l'escalier",
+    posterAlt: "L'affiche qui appelle le prochain exécutif",
   },
 
   gallery: {
@@ -138,16 +174,27 @@ export const fr: Copy = {
     eyebrow: 'Kanata Nord',
     title: "Ce qui se bâtit à Ottawa",
     line: "Le plus grand parc technologique du pays est à un trajet d'autobus du campus, et la majeure partie est du génie informatique.",
-    groups: [
-      { title: 'Réseaux optiques', names: 'Ciena, Nokia, Ranovus' },
-      { title: 'Matériel de diffusion', names: 'Ross Video' },
-      { title: 'Systèmes embarqués', names: 'BlackBerry QNX, Ribbon' },
-      { title: 'Outils de conception de puces', names: 'Synopsys' },
-    ],
-    alts: {
-      wafer: 'Un microscope au-dessus d\'une carte de circuit',
-      rack: 'Instruments et écrans sur un banc de laboratoire',
-      bench: 'Deux étudiants sondent un circuit sur un banc',
+    groups: {
+      optical: {
+        title: 'Réseaux optiques',
+        names: 'Ciena, Nokia, Ranovus',
+        alt: "Des brins de fibre allumés dans un panneau de brassage",
+      },
+      broadcast: {
+        title: 'Matériel de diffusion',
+        names: 'Ross Video',
+        alt: 'Une console de diffusion, ses curseurs et ses écrans',
+      },
+      embedded: {
+        title: 'Systèmes embarqués',
+        names: 'BlackBerry QNX, Ribbon',
+        alt: 'Une carte à microcontrôleur câblée sur un banc',
+      },
+      chips: {
+        title: 'Outils de conception de puces',
+        names: 'Synopsys',
+        alt: 'Une puce de silicium vue au grossissement',
+      },
     },
   },
 
@@ -196,6 +243,12 @@ export const fr: Copy = {
     title: 'À venir',
     empty: 'Rien de prévu pour le moment.',
     subscribe: "S'abonner au calendrier",
+  },
+
+  carousel: {
+    prev: 'Image précédente',
+    next: 'Image suivante',
+    dot: 'Image {n}',
   },
 
   join: {

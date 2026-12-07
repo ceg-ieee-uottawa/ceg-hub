@@ -19,11 +19,32 @@ export const shared: Shared = {
     { id: 'degree', to: '/degree', image: '/doors/degree.jpg' },
   ],
 
-  // what we run. the id ties this entry to its words in en.ts and fr.ts.
-  pillars: [
-    { id: 'workshops', image: '/gallery/verilog.jpg' },
-    { id: 'conference', image: '/gallery/conference.jpg', href: '#conference' },
-    { id: 'industry', image: '/gallery/industry.jpg', href: '#industry-day' },
+  // the picture at the top of the community page, and the one beside the
+  // workshops block
+  communityHero: { image: '/built/optical.jpg' },
+  workshops: { image: '/gallery/verilog.jpg' },
+
+  // RISC-V Ottawa is ours, so it sits with the community and not with other
+  // people's clubs.
+  riscv: {
+    poster: '/riscv/poster.jpg',
+    site: 'https://riscvottawa.ca/',
+    luma: 'https://luma.com/riscv-ottawa',
+    linkedin: 'https://www.linkedin.com/company/riscv-ottawa/',
+  },
+
+  // Faculty photographs come from the uOttawa directory pages linked here.
+  faculty: [
+    {
+      id: 'bolic',
+      photo: '/faculty/bolic.jpg',
+      href: 'https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/miodrag-bolic',
+    },
+    {
+      id: 'abielmona',
+      photo: '/faculty/abielmona.jpg',
+      href: 'https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/rami-abielmona',
+    },
   ],
 
   // `upcoming.href` is this year's Luma. Leave it empty and the button falls
@@ -32,11 +53,20 @@ export const shared: Shared = {
   conference: {
     upcoming: { year: '2027', href: '' },
     past: [{ year: '2026', href: 'https://www.cec-uottawa.ca/' }],
+    // the whole set from the last edition. add a file and a line and the
+    // carousel grows with it.
     photos: [
       { id: 'balloons', src: '/conference/01.jpg' },
-      { id: 'failure', src: '/conference/02.jpg' },
-      { id: 'tables', src: '/conference/03.jpg' },
-      { id: 'seats', src: '/conference/04.jpg' },
+      { id: 'stage', src: '/conference/02.jpg' },
+      { id: 'failure', src: '/conference/03.jpg' },
+      { id: 'ml', src: '/conference/04.jpg' },
+      { id: 'tables', src: '/conference/05.jpg' },
+      { id: 'hall', src: '/conference/06.jpg' },
+      { id: 'talking', src: '/conference/07.jpg' },
+      { id: 'audience', src: '/conference/08.jpg' },
+      { id: 'filming', src: '/conference/09.jpg' },
+      { id: 'grad', src: '/conference/10.jpg' },
+      { id: 'wafer', src: '/conference/11.jpg' },
     ],
   },
 
@@ -51,7 +81,7 @@ export const shared: Shared = {
     ],
   },
 
-  team: { photo: '/team/team.jpg' },
+  team: { photo: '/team/team.jpg', poster: '/team/poster.jpg' },
 
   // landscape pictures only: the strip crops to one shape and a portrait
   // photo loses its head.
@@ -75,14 +105,16 @@ export const shared: Shared = {
       href: 'https://www.uottawa.ca/faculty-engineering/student-hub/competitive-teams',
     },
     { id: 'uodd', image: '/opportunities/uodd.jpg', href: '' },
-    { id: 'riscv', image: '/opportunities/riscv.jpg', href: 'https://riscvottawa.ca/' },
     { id: 'fpga', image: '/opportunities/fpga.jpg', href: 'https://uottahack.ca/' },
   ],
 
+  // one picture per kind of work. these four come from Unsplash; every other
+  // photograph on the site is ours. see public/built/CREDITS.txt.
   built: [
-    { id: 'wafer', src: '/built/01.jpg' },
-    { id: 'rack', src: '/built/02.jpg' },
-    { id: 'bench', src: '/built/03.jpg' },
+    { id: 'optical', image: '/built/optical.jpg' },
+    { id: 'broadcast', image: '/built/broadcast.jpg' },
+    { id: 'embedded', image: '/built/embedded.jpg' },
+    { id: 'chips', image: '/built/chips.jpg' },
   ],
 
   // Give one an href and a date and it stops being a draft.

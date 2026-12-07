@@ -27,21 +27,30 @@ export type ArticleRef = {
   date: string // yyyy-mm-dd, or empty while it is a draft
 }
 
+export type Person = {
+  id: string
+  photo: string
+  href: string
+}
+
 export type Shared = {
   links: { instagram: string; linkedin: string; luma: string }
   hero: { image: string }
   doors: { id: string; to: string; image: string }[]
-  pillars: CardRef[]
+  workshops: { image: string }
+  communityHero: { image: string }
+  riscv: { poster: string; site: string; luma: string; linkedin: string }
+  faculty: Person[]
   conference: {
     upcoming: { year: string; href: string }
     past: Edition[]
     photos: PhotoRef[]
   }
   industryDay: { photos: PhotoRef[] }
-  team: { photo: string }
+  team: { photo: string; poster: string }
   gallery: PhotoRef[]
   opportunities: CardRef[]
-  built: PhotoRef[]
+  built: { id: string; image: string }[]
   articles: ArticleRef[]
 }
 
@@ -73,7 +82,26 @@ export type Copy = {
 
   doorsLabel: string
 
-  pillars: Record<string, Titled>
+  communityHero: { eyebrow: string; title: string; line: string; alt: string }
+
+  workshops: { eyebrow: string; title: string; line: string; alt: string }
+
+  riscv: {
+    eyebrow: string
+    title: string
+    line: string
+    alt: string
+    site: string
+    luma: string
+    linkedin: string
+  }
+
+  faculty: {
+    eyebrow: string
+    title: string
+    line: string
+    people: Record<string, { name: string; role: string; line: string }>
+  }
 
   conference: {
     eyebrow: string
@@ -91,7 +119,7 @@ export type Copy = {
     alts: Record<string, string>
   }
 
-  team: { eyebrow: string; title: string; line: string; alt: string }
+  team: { eyebrow: string; title: string; line: string; alt: string; posterAlt: string }
 
   gallery: { title: string; alts: Record<string, string> }
 
@@ -106,8 +134,8 @@ export type Copy = {
     eyebrow: string
     title: string
     line: string
-    groups: { title: string; names: string }[]
-    alts: Record<string, string>
+    // keyed by the entry's id in shared.built
+    groups: Record<string, { title: string; names: string; alt: string }>
   }
 
   degree: {
@@ -135,6 +163,8 @@ export type Copy = {
   }
 
   events: { eyebrow: string; title: string; empty: string; subscribe: string }
+
+  carousel: { prev: string; next: string; dot: string }
 
   join: { title: string; line: string; cta: string; headerCta: string }
 }

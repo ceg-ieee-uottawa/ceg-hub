@@ -4,24 +4,34 @@ import { asset } from '../lib/asset'
 import Reveal from './Reveal'
 import Section from './Section'
 
-// The picture carries this one. The words beside it say how somebody gets on
+// The pictures carry this one. The words beside them say how somebody gets on
 // the team, and name nobody, because the roles turn over every spring.
 export default function Team() {
   const { copy } = useLang()
   const t = copy.team
 
   return (
-    <Section>
+    <Section id="team">
       <div className="shell grid items-center gap-10 md:grid-cols-2">
         <Reveal>
-          <figure className="overflow-hidden rounded-sm border border-line">
-            <img
-              src={asset(shared.team.photo)}
-              alt={t.alt}
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover opacity-90 transition duration-700 hover:scale-105 hover:opacity-100"
-            />
-          </figure>
+          <div className="grid gap-4">
+            <figure className="overflow-hidden rounded-sm border border-line">
+              <img
+                src={asset(shared.team.photo)}
+                alt={t.alt}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover opacity-90 transition duration-700 hover:scale-105 hover:opacity-100"
+              />
+            </figure>
+            <figure className="overflow-hidden rounded-sm border border-line">
+              <img
+                src={asset(shared.team.poster)}
+                alt={t.posterAlt}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover opacity-90 transition duration-700 hover:scale-105 hover:opacity-100"
+              />
+            </figure>
+          </div>
         </Reveal>
 
         <Reveal delay={120}>

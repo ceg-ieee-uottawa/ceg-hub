@@ -15,6 +15,6 @@ export const languages = Object.keys(dictionaries) as Lang[]
 export const defaultLang: Lang = 'en'
 
 // Fills {year} and the like in a string from the content files.
-export function fill(template: string, values: Record<string, string>) {
-  return template.replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole)
+export function fill(template: string, values: Record<string, string | number>) {
+  return template.replace(/\{(\w+)\}/g, (whole, key) => String(values[key] ?? whole))
 }
