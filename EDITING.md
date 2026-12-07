@@ -9,21 +9,44 @@ npm install
 npm run dev
 ```
 
-## Change the words, the links, the photos
+## Change the words
 
-Everything is in **`src/content/site.ts`**. No component holds a string of its
-own, so nothing else needs opening. `src/content/types.ts` says what shape that
-file has, which is where the editor autocomplete comes from.
+Every string a visitor reads is in **`src/content/en.ts`** and its twin
+**`src/content/fr.ts`**. No component holds a string of its own, so those two
+files are the whole translation job. They carry no addresses, so a translation
+cannot break a link.
+
+| To change | Edit in `en.ts` and `fr.ts` |
+|---|---|
+| The two hero words, the line under them, the button | `hero` |
+| The three cards (Verilog, Conference, Industry Day) | `pillars` |
+| The conference heading and the apply button | `conference` |
+| Industry Day, and the sound button on its video | `industryDay` |
+| The photo strip heading and its alt text | `gallery` |
+| The header button and the last screen | `join` |
+| The header links | `nav` |
+
+Adding a language: write `es.ts` next to them, import it in
+`src/content/index.ts`, add one line to `dictionaries`. The switch in the header
+picks it up and nothing else needs touching. A field missing from the new file
+fails the build and names itself.
+
+## Change the links, the photos, the years
+
+**`src/content/shared.ts`**: addresses, image paths, years, the conference
+editions. One copy, every language.
 
 | To change | Edit |
 |---|---|
-| The two hero words, the line under them, the button | `hero` |
 | Instagram, LinkedIn, Luma | `links` |
-| The three cards (Verilog, Conference, Industry Day) | `pillars` |
+| The hero photograph | `hero.image` |
+| Which picture is on which card | `pillars` |
 | The conference year, the apply link, the past editions | `conference` |
 | The Industry Day video and its poster frame | `industryDay` |
-| The photo strip | `gallery.photos` |
-| Section headings | `gallery.title`, `events.title`, `join.title` |
+| The photo strip | `gallery` |
+
+`src/content/types.ts` says what shape all of this has, which is where the
+editor autocomplete comes from.
 
 ## Change the colours
 
@@ -35,7 +58,8 @@ file has, which is where the editor autocomplete comes from.
 Drop files into `public/`:
 
 - `public/brand/`: `logo.png`, `hero.jpg`
-- `public/gallery/`: the strip, plus one picture per pillar card
+- `public/gallery/`: the strip, plus one picture per pillar card.
+  Landscape only: the strip crops to one shape and a portrait photo loses its head.
 - `public/video/`: `industry-day.mp4` and `industry-day-poster.jpg`
 
 The video starts muted, because no browser will autoplay sound. The button on

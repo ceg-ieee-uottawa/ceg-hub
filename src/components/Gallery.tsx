@@ -1,18 +1,20 @@
-import { site } from '../content/site'
+import { shared } from '../content'
+import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
 import { asset } from '../lib/asset'
 
 // The strip moves on its own and stops when the pointer is on it. The photos
 // are listed twice so the loop has no seam.
 export default function Gallery() {
-  const run = [...site.gallery.photos, ...site.gallery.photos]
+  const { copy } = useLang()
+  const run = [...shared.gallery, ...shared.gallery]
 
   return (
     <section className="py-24 md:py-36">
       <div className="shell">
         <Reveal>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-none">
-            {site.gallery.title}
+            {copy.gallery.title}
           </h2>
           <div className="title-rule mt-5" />
         </Reveal>
@@ -31,7 +33,7 @@ export default function Gallery() {
             >
               <img
                 src={asset(photo.src)}
-                alt={photo.alt}
+                alt={copy.gallery.alts[photo.id] ?? ''}
                 loading="lazy"
                 className="h-full w-full object-cover opacity-85 transition duration-700 hover:scale-105 hover:opacity-100"
               />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { site } from '../content/site'
+import { shared } from '../content'
+import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
 import SectionTitle from './SectionTitle'
 
@@ -12,11 +13,14 @@ type LumaEvent = {
   url: string
 }
 
-const dayFormat = new Intl.DateTimeFormat('en-CA', { day: '2-digit', month: 'short' })
-const timeFormat = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit' })
-
 export default function Events() {
+  const { copy } = useLang()
   const [events, setEvents] = useState<LumaEvent[] | null>(null)
+
+  // dates follow the language, so March reads mars on the French side
+  const locale = `${copy.htmlLang}-CA`
+  const dayFormat = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short' })
+  const timeFormat = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' })
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}events.json`)
@@ -27,7 +31,7 @@ export default function Events() {
 
   return (
     <section id="events" className="shell py-24 md:py-36">
-      <SectionTitle eyebrow={site.events.eyebrow} title={site.events.title} />
+      <SectionTitle eyebrow={copy.events.eyebrow} title={copy.events.title} />
 
       {events && events.length > 0 ? (
         <ul className="mt-12 divide-y divide-line border-y border-line">
@@ -62,16 +66,16 @@ export default function Events() {
           })}
         </ul>
       ) : (
-        <p className="mt-12 border-y border-line py-10 text-muted">{site.events.empty}</p>
+        <p className="mt-12 border-y border-line py-10 text-muted">{copy.events.empty}</p>
       )}
 
       <a
-        href={site.links.luma}
+        href={shared.links.luma}
         target="_blank"
         rel="noreferrer"
         className="mt-8 inline-block font-display text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-brand"
       >
-        {site.events.subscribe}
+        {copy.events.subscribe}
       </a>
     </section>
   )

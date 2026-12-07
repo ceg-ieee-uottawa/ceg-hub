@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
-import { site } from '../content/site'
+import { shared } from '../content'
+import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
 import { asset } from '../lib/asset'
 
 // Browsers only autoplay a video that is muted, so it starts muted and the
 // button turns the sound on. One click, and it is the viewer's click.
 export default function IndustryDay() {
+  const { copy } = useLang()
   const videoRef = useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = useState(true)
 
@@ -17,7 +19,7 @@ export default function IndustryDay() {
     setMuted(v.muted)
   }
 
-  const d = site.industryDay
+  const d = copy.industryDay
 
   return (
     <section className="shell py-24 md:py-36">
@@ -26,8 +28,8 @@ export default function IndustryDay() {
           <video
             ref={videoRef}
             className="aspect-video w-full object-cover"
-            src={asset(d.video)}
-            poster={asset(d.poster)}
+            src={asset(shared.industryDay.video)}
+            poster={asset(shared.industryDay.poster)}
             autoPlay
             muted
             loop
@@ -49,10 +51,9 @@ export default function IndustryDay() {
             <button
               type="button"
               onClick={toggleSound}
-              aria-label={muted ? 'Turn the sound on' : 'Turn the sound off'}
               className="shrink-0 rounded-sm border border-line bg-bg/70 px-6 py-3 font-display text-xs uppercase tracking-[0.18em] backdrop-blur transition-colors hover:border-brand hover:text-brand"
             >
-              {muted ? 'Sound on' : 'Sound off'}
+              {muted ? d.soundOn : d.soundOff}
             </button>
           </div>
         </div>

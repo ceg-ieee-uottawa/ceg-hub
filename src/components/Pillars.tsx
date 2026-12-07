@@ -1,13 +1,17 @@
-import { site } from '../content/site'
+import { shared } from '../content'
+import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
 import { asset } from '../lib/asset'
 
 // three cards, picture first, six words of text. this is the atmosphere section.
 export default function Pillars() {
+  const { copy } = useLang()
+
   return (
     <section id="community" className="shell py-24 md:py-36">
       <div className="grid gap-5 md:grid-cols-3">
-        {site.pillars.map((p, i) => {
+        {shared.pillars.map((p, i) => {
+          const words = copy.pillars[p.id]
           const Tag = p.href ? 'a' : 'div'
           const external = p.href?.startsWith('http')
           return (
@@ -26,9 +30,11 @@ export default function Pillars() {
                   <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-2xl font-semibold tracking-wide">{p.title}</h3>
+                  <h3 className="font-display text-2xl font-semibold tracking-wide">
+                    {words.title}
+                  </h3>
                   <div className="title-rule mt-3 h-[2px] w-10 opacity-80" />
-                  <p className="mt-3 text-sm text-muted">{p.line}</p>
+                  <p className="mt-3 text-sm text-muted">{words.line}</p>
                 </div>
               </Tag>
             </Reveal>

@@ -1,45 +1,100 @@
-// The shape of site.ts. Editors get autocomplete from this, and a typo in a
-// field name fails the build instead of showing an empty page.
+// The shape of the content files. Editors get autocomplete from this, and a
+// typo in a field name fails the build instead of showing an empty page.
+//
+// Content is split in two on purpose:
+//
+//   shared.ts  addresses, image paths, years. One copy, every language.
+//   en.ts      the English words.
+//   fr.ts      the French words.
+//
+// A translator opens en.ts and fr.ts and never meets a URL, so a translation
+// cannot break a link. Anything that is the same in both languages belongs in
+// shared.ts.
 
-export type Pillar = {
+// ---------- shared: the things that are not words ----------
+
+export type PillarRef = {
   id: string
-  title: string
-  line: string
   image: string
   href?: string // set it and the card becomes a link
 }
 
-export type Photo = { src: string; alt: string }
+export type PhotoRef = {
+  id: string
+  src: string
+}
 
 export type Edition = { year: string; href: string }
 
-export type Site = {
+export type Shared = {
+  links: { instagram: string; linkedin: string; luma: string }
+  hero: { image: string }
+  pillars: PillarRef[]
+  conference: {
+    upcoming: { year: string; href: string }
+    past: Edition[]
+  }
+  industryDay: { video: string; poster: string }
+  gallery: PhotoRef[]
+}
+
+// ---------- copy: one of these per language ----------
+
+export type PillarCopy = { title: string; line: string }
+
+export type Copy = {
+  // the language's own name, for the switch in the header
+  langLabel: string
+  // what goes in <html lang="..."> and the tab title
+  htmlLang: string
+  documentTitle: string
+  documentDescription: string
+
   name: string
   shortName: string
   university: string
   society: string
-  links: { instagram: string; linkedin: string; luma: string }
+
+  nav: { community: string; conference: string; events: string }
+
   hero: {
     titleTop: string
     titleBottom: string
     eyebrow: string
     line: string
     cta: string
-    image: string
   }
-  pillars: Pillar[]
+
+  // keyed by the pillar's id in shared.ts
+  pillars: Record<string, PillarCopy>
+
   conference: {
     eyebrow: string
     title: string
     line: string
-    upcoming: { year: string; cta: string; href: string }
+    // {year} is replaced with shared.conference.upcoming.year
+    applyCta: string
     pastLabel: string
-    past: Edition[]
   }
-  industryDay: { eyebrow: string; title: string; line: string; video: string; poster: string }
-  gallery: { title: string; photos: Photo[] }
-  events: { eyebrow: string; title: string; empty: string; subscribe: string }
-  join: { title: string; line: string; cta: string }
-}
 
-export type NavItem = { label: string; href: string }
+  industryDay: {
+    eyebrow: string
+    title: string
+    line: string
+    soundOn: string
+    soundOff: string
+  }
+
+  // alts are keyed by the photo's id in shared.ts. they are read aloud by
+  // screen readers, so say what is in the picture.
+  gallery: { title: string; alts: Record<string, string> }
+
+  events: { eyebrow: string; title: string; empty: string; subscribe: string }
+
+  join: {
+    title: string
+    line: string
+    cta: string
+    headerCta: string
+  }
+}

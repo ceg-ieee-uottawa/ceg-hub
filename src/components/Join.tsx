@@ -1,15 +1,22 @@
-import { site } from '../content/site'
+import { shared } from '../content'
+import { useLang } from '../lib/lang'
 import Reveal from './Reveal'
 import CircuitField from './CircuitField'
 
 // one link per place we actually are. order is the order we want people to go.
 const channels = [
-  { label: 'Instagram', href: site.links.instagram },
-  { label: 'LinkedIn', href: site.links.linkedin },
-  { label: 'Luma', href: site.links.luma },
+  { label: 'Instagram', href: shared.links.instagram },
+  { label: 'LinkedIn', href: shared.links.linkedin },
+  { label: 'Luma', href: shared.links.luma },
 ]
 
+// the Join button goes to Instagram: it is where we answer people fastest.
+// change this one line to send it somewhere else.
+const joinHref = shared.links.instagram
+
 export default function Join() {
+  const { copy } = useLang()
+
   return (
     <section id="join" className="relative overflow-hidden py-32 md:py-44">
       <CircuitField className="opacity-40" />
@@ -18,13 +25,26 @@ export default function Join() {
       <div className="shell relative text-center">
         <Reveal>
           <h2 className="font-display text-[clamp(3rem,12vw,9rem)] font-bold leading-none">
-            {site.join.title}
+            {copy.join.title}
           </h2>
           <div className="title-rule mx-auto mt-6" />
-          <p className="mx-auto mt-6 max-w-xs text-balance text-muted">{site.join.line}</p>
+          <p className="mx-auto mt-8 max-w-lg text-balance text-xl text-ink md:text-2xl">
+            {copy.join.line}
+          </p>
         </Reveal>
 
-        <Reveal delay={140}>
+        <Reveal delay={120}>
+          <a
+            href={joinHref}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-10 inline-block rounded-sm bg-brand px-12 py-5 font-display text-base uppercase tracking-[0.22em] text-ink transition-transform hover:scale-[1.05]"
+          >
+            {copy.join.cta}
+          </a>
+        </Reveal>
+
+        <Reveal delay={200}>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             {channels.map((c) => (
               <a
