@@ -2,7 +2,7 @@
 
 **Welcome to the home of our computer engineering community at the University of Ottawa.**
 
-**→ https://myermcat.github.io/ceg-hub/**
+**→ https://ceg-ieee-uottawa.github.io/ceg-hub/**
 
 [Instagram](https://www.instagram.com/cegsc.ieee.uottawa/) · [LinkedIn](https://www.linkedin.com/in/cegsc-ieee-uottawa-25879139b/) · [Luma](https://luma.com/user/cegsc)
 
