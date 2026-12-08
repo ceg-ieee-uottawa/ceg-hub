@@ -76,7 +76,7 @@ export type Copy = {
   society: string
 
   // the three pages, named once and used in the header, the doors and the tabs
-  pages: Record<string, { nav: string; title: string; mark?: string; line: string }>
+  pages: Record<string, { nav: string; title: string; mark?: string; sub?: string; line: string }>
 
   hero: {
     titleTop: string

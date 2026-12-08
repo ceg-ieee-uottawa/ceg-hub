@@ -34,7 +34,9 @@ export const en: Copy = {
     },
     degree: {
       nav: 'Degree',
-      title: 'Four years, course by course',
+      title: 'Computer Engineering Degree',
+      mark: 'Computer Engineering',
+      sub: '@ uOttawa',
       line: 'Circuits, then architecture, then a machine you designed yourself. Click a course to see what it needs and what it opens.',
     },
   },
@@ -52,7 +54,7 @@ export const en: Copy = {
 
   communityHero: {
     eyebrow: 'Kanata North to campus',
-    title: 'What does it mean to be a computer engineer?',
+    title: 'What does it mean to be a\ncomputer engineer?',
     mark: 'computer engineer',
     line: 'The board under the screen, the logic inside the chip, the code that runs before an operating system does. Four years of it here, and a city that hires for it twenty minutes up the highway.',
     alt: 'A student soldering at a table, leads and tape spread around the board',

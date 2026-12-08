@@ -30,7 +30,9 @@ export const fr: Copy = {
     },
     degree: {
       nav: 'Programme',
-      title: 'Quatre ans, cours par cours',
+      title: 'Baccalauréat en génie informatique',
+      mark: 'génie informatique',
+      sub: '@ uOttawa',
       line: "Les circuits, puis l'architecture, puis une machine que tu as conçue toi-même. Clique un cours pour voir ce qu'il exige et ce qu'il ouvre.",
     },
   },
@@ -48,7 +50,7 @@ export const fr: Copy = {
 
   communityHero: {
     eyebrow: 'De Kanata Nord au campus',
-    title: "Qu'est-ce que ça veut dire, être ingénieur informatique?",
+    title: "Qu'est-ce que c'est,\nun ingénieur informatique ?",
     mark: 'ingénieur informatique',
     line: "La carte sous l'écran, la logique dans la puce, le code qui tourne avant même le système d'exploitation. Quatre ans de cela ici, et une ville qui embauche pour cela à vingt minutes de route.",
     alt: 'Un étudiant qui soude à une table, fils et ruban étalés autour de la carte',

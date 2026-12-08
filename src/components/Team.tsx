@@ -32,8 +32,7 @@ export default function Team() {
             <h2 className="mt-4 font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">
               {t.title}
             </h2>
-            <div className="title-rule mt-5" />
-            <p className="mt-5 max-w-md text-muted">{t.line}</p>
+            <p className="mt-6 max-w-md text-muted">{t.line}</p>
 
             <figure className="mt-10 overflow-hidden rounded-sm border border-line">
               <img

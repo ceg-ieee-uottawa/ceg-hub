@@ -53,7 +53,7 @@ export default function CircuitField({ className = '' }: { className?: string })
             strokeLinecap="square"
             strokeDasharray="1600"
             strokeDashoffset="1600"
-            style={{ animation: `trace-draw 2.4s ease-out ${i * 0.12}s forwards` }}
+            style={{ animation: `trace-draw 3.8s ease-out ${i * 0.22}s forwards` }}
           />
           <circle
             cx={t.pad[0]}

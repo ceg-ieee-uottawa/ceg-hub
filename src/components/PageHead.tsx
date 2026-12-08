@@ -7,17 +7,19 @@ import Reveal from './Reveal'
 // something to show there.
 export default function PageHead({
   title,
+  sub,
   line,
   media,
 }: {
   title: ReactNode
+  sub?: string
   line: string
   media?: ReactNode
 }) {
   return (
     <header className="relative flex min-h-svh items-center overflow-hidden border-b border-line pt-20">
       <div
-        className="pointer-events-none absolute inset-0 opacity-60"
+        className={`pointer-events-none absolute inset-0 ${media ? 'opacity-60' : 'opacity-25'}`}
         style={{
           maskImage: 'radial-gradient(75% 70% at 18% 55%, transparent 30%, black 80%)',
           WebkitMaskImage: 'radial-gradient(75% 70% at 18% 55%, transparent 30%, black 80%)',
@@ -38,8 +40,13 @@ export default function PageHead({
             <h1 className="max-w-4xl font-display text-[clamp(2.1rem,5.5vw,4.25rem)] font-semibold leading-[1.02]">
               {title}
             </h1>
-            <div className="title-rule mt-6" />
-            <p className="mt-6 max-w-xl text-balance text-lg text-muted">{line}</p>
+            {sub && (
+              <p className="mt-4 font-display text-xl tracking-[0.12em] text-muted md:text-2xl">
+                {sub}
+              </p>
+            )}
+            <div className="title-rule mt-8" />
+            <p className="mt-7 max-w-xl text-balance text-lg text-muted">{line}</p>
           </div>
         </Reveal>
 

@@ -29,7 +29,7 @@ export default function CommunityHero() {
         <Reveal>
           <div>
             <p className="eyebrow mb-5">{h.eyebrow}</p>
-            <h1 className="font-display text-[clamp(2.1rem,5.6vw,4.25rem)] font-semibold leading-[1.02]">
+            <h1 className="whitespace-pre-line font-display text-[clamp(1.8rem,4.35vw,3.9rem)] font-semibold leading-[1.02]">
               {marked(h.title, h.mark)}
             </h1>
             <div className="title-rule mt-6" />

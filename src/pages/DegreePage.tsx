@@ -4,6 +4,7 @@ import Faculty from '../components/Faculty'
 import Articles from '../components/Articles'
 import Campus from '../components/Campus'
 import { useLang } from '../lib/lang'
+import marked from '../components/Marked'
 
 // The four years, the people who teach them, and the writing that explains
 // what they are for. The building runs into the invitation, which runs into
@@ -14,7 +15,7 @@ export default function DegreePage() {
 
   return (
     <>
-      <PageHead title={page.title} line={page.line} />
+      <PageHead title={marked(page.title, page.mark)} sub={page.sub} line={page.line} />
       <Degree />
       <Faculty />
       <Articles />

@@ -72,7 +72,7 @@ export default function Gallery() {
       </div>
 
       <div className="shell">
-        <div className="title-rule mt-8 w-full opacity-70" />
+        <div className="mt-8 h-px w-full bg-brand/45" />
       </div>
     </Section>
   )

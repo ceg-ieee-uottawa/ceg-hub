@@ -11,8 +11,8 @@ import CircuitField from './CircuitField'
 const WIDTH = 'calc(max(0px, (100vw - 1240px) / 2) + var(--shell-x))'
 
 const fade = (toward: 'right' | 'left') => ({
-  maskImage: `linear-gradient(to ${toward}, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
-  WebkitMaskImage: `linear-gradient(to ${toward}, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
+  maskImage: `linear-gradient(to ${toward}, transparent 0, #000 22%, #000 58%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
+  WebkitMaskImage: `linear-gradient(to ${toward}, transparent 0, #000 22%, #000 58%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
   maskComposite: 'intersect' as const,
   WebkitMaskComposite: 'source-in' as const,
   width: WIDTH,
