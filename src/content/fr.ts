@@ -30,6 +30,7 @@ export const fr: Copy = {
     },
     degree: {
       nav: 'Programme',
+      card: 'Baccalauréat en génie informatique',
       title: 'Baccalauréat en génie informatique',
       mark: 'génie informatique',
       sub: '@ uOttawa',
@@ -74,7 +75,7 @@ export const fr: Copy = {
   riscv: {
     eyebrow: 'Chaque mois',
     title: 'RISC-V Ottawa',
-    line: "RISC-V est un jeu d'instructions ouvert : le contrat entre un processeur et le logiciel qui tourne dessus, publié pour que n'importe qui puisse bâtir dessus, sans licence à acheter. Le groupe est né de notre propre conférence, de gens qui s'y sont rencontrés. Ottawa conçoit du silicium autour de RISC-V, et une fois par mois les gens qui le font donnent une conférence, écoutent les projets en cours et répondent aux questions des étudiants. Tout le monde peut entrer.",
+    line: "RISC-V est un jeu d'instructions ouvert : le contrat entre un processeur et le logiciel qui tourne dessus, publié pour que n'importe qui puisse bâtir dessus, sans licence à acheter. Le groupe est né de notre propre conférence, de gens qui s'y sont rencontrés. Ottawa conçoit du silicium autour de RISC-V, et une fois par mois les gens qui le font donnent une conférence, écoutent les projets en cours et répondent aux questions des étudiants.",
     alt: "L'affiche d'une rencontre RISC-V Ottawa",
     site: 'riscvottawa.ca',
     luma: 'Prochaine rencontre',
@@ -174,7 +175,7 @@ export const fr: Copy = {
       },
       riscv: {
         title: 'RISC-V Ottawa',
-        line: "Un exposé vedette, des nouvelles des projets, et des gens qui conçoivent du silicium pour vivre. Tout le monde peut entrer.",
+        line: "Un exposé vedette, des nouvelles des projets, et des gens qui conçoivent du silicium pour vivre.",
         meta: 'Une rencontre chaque mois',
       },
       ceed: {

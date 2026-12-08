@@ -126,7 +126,8 @@ export const shared: Shared = {
     {
       id: 'ceed',
       image: '/opportunities/ceed.jpg',
-      href: 'https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design',
+      // the workshop calendar, where the training sessions are booked
+      href: 'https://simpli.events/u/uottawaceed',
     },
   ],
 

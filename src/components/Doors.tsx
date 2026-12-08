@@ -33,7 +33,7 @@ export default function Doors() {
                   </div>
                   <div className="p-6">
                     <h2 className="font-display text-2xl tracking-wide">
-                      {page.nav}
+                      {page.card ?? page.nav}
                       <span className="ml-3 inline-block text-brand transition-transform group-hover:translate-x-1">
                         &rarr;
                       </span>
