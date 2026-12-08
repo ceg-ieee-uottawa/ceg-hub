@@ -14,6 +14,20 @@ const isRoute = (hash: string) => hash.startsWith('#/')
 
 const read = () => (isRoute(window.location.hash) ? window.location.hash.slice(1) : '/')
 
+// html scrolls smoothly for anchor links, which is wrong for a page change:
+// the animation runs while the new page is still laying itself out and stops
+// partway. A route change jumps, then hands smooth scrolling back.
+function jumpToTop() {
+  const html = document.documentElement
+  const was = html.style.scrollBehavior
+  html.style.scrollBehavior = 'auto'
+  window.scrollTo(0, 0)
+  requestAnimationFrame(() => {
+    window.scrollTo(0, 0)
+    html.style.scrollBehavior = was
+  })
+}
+
 export function useRoute() {
   const [route, setRoute] = useState(read)
 
@@ -21,7 +35,7 @@ export function useRoute() {
     const onHash = () => {
       if (!isRoute(window.location.hash)) return // an anchor, not a page
       setRoute(read())
-      window.scrollTo({ top: 0 })
+      jumpToTop()
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)

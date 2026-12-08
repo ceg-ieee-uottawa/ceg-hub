@@ -16,13 +16,6 @@ export default function Header() {
   // a tap on a link changes the route, which is when the panel should go
   useEffect(() => setOpen(false), [route])
 
-  // nothing behind the panel scrolls while it is open
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 24)
