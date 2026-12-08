@@ -19,7 +19,7 @@ export default function Clip({ src, poster }: { src: string; poster: string }) {
           loop
           playsInline
           preload="metadata"
-          className="mx-auto max-h-[58vh] w-auto max-w-full object-contain"
+          className="mx-auto max-h-[76vh] w-auto max-w-full object-contain"
         />
       </figure>
     </div>

@@ -140,7 +140,7 @@ export const en: Copy = {
   team: {
     eyebrow: 'The team',
     title: 'Built by students',
-    line: 'Everything on this page is built by students who think the fastest way to learn hardware is beside somebody else doing it. We are engineers, designers and builders, and we take anybody who wants to make something and has not been shown how yet. The roles turn over each spring and the call goes out on Instagram.',
+    line: 'We are engineers, designers and builders, a year or two ahead of each other at most. Hardware is learned at a bench, with the board in front of you and somebody next to you who has already made that mistake, and that is how every event here is run. Come with something you want to make.',
     alts: {
       poster: 'The chapter executive on the steps, under the CEGSC letters',
       stairwell: 'The executive in the engineering building walkway',
