@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ancestorsOf, courses, descendantsOf, terms } from '../content/courses'
 import type { Course } from '../content/courses'
 import { fill } from '../content'
@@ -30,6 +30,23 @@ export default function Degree() {
   const { copy } = useLang()
   const p = copy.degree
   const [picked, setPicked] = useState<string | null>(null)
+  const box = useRef<HTMLElement>(null)
+
+  // the note about the picked course rides at the bottom of the window, since
+  // the grid is taller than a screen and the note used to be below the fold.
+  // it lets go of the course once the grid itself is gone.
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const eye = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) setPicked(null)
+      },
+      { threshold: 0 },
+    )
+    eye.observe(el)
+    return () => eye.disconnect()
+  }, [])
 
   const needs = picked ? ancestorsOf(picked) : null
   const opens = picked ? descendantsOf(picked) : null
@@ -47,7 +64,7 @@ export default function Degree() {
   const title = (c: Course) => p.courseTitles?.[c.code] ?? c.title
 
   return (
-    <section id="degree" className="pt-14 pb-16 md:pt-20 md:pb-24">
+    <section ref={box} id="degree" className="pt-14 pb-16 md:pt-20 md:pb-24">
       <div className="shell">
         <Reveal>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -122,8 +139,12 @@ export default function Degree() {
       </Reveal>
 
       <div className="shell">
-        {chosen ? (
-          <div className="mt-6 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-line pt-6">
+        <p className="mt-6 border-t border-line pt-6 text-sm text-muted">{p.hint}</p>
+      </div>
+
+      {chosen && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur">
+          <div className="shell flex max-h-[45vh] flex-wrap items-start gap-x-10 gap-y-3 overflow-y-auto py-4">
             <div>
               <p className="font-display text-lg uppercase tracking-wide">{chosen.code}</p>
               <p className="text-sm text-muted">{title(chosen)}</p>
@@ -139,15 +160,13 @@ export default function Degree() {
             <button
               type="button"
               onClick={() => setPicked(null)}
-              className="font-display text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-brand"
+              className="ml-auto font-display text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-brand"
             >
               {p.clearLabel}
             </button>
           </div>
-        ) : (
-          <p className="mt-6 border-t border-line pt-6 text-sm text-muted">{p.hint}</p>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   )
 }
