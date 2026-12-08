@@ -103,7 +103,7 @@ export default function Carousel({
   }, [paused, inView, step, interval, slides.length])
 
   const arrow =
-    'absolute top-1/2 z-10 -translate-y-1/2 rounded-sm border border-line bg-bg/75 px-4 py-6 font-display text-lg text-ink opacity-0 backdrop-blur transition-all hover:border-brand hover:text-brand group-hover:opacity-100 focus-visible:opacity-100'
+    'absolute top-1/2 z-10 -translate-y-1/2 rounded-sm border border-line bg-bg/75 px-3 py-5 font-display text-lg text-ink md:px-4 md:py-6 backdrop-blur transition-all hover:border-brand hover:text-brand max-md:opacity-90 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100'
 
   return (
     <div
@@ -150,17 +150,21 @@ export default function Carousel({
         &#8594;
       </button>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
+      <div className="mt-1 flex items-center justify-center gap-1.5 md:mt-2">
         {slides.map((slide, i) => (
           <button
             key={slide.id}
             type="button"
             onClick={() => goTo(i)}
             aria-label={fill(copy.carousel.dot, { n: i + 1 })}
-            className={`h-1.5 rounded-full transition-all ${
-              i === at ? 'w-7 bg-brand' : 'w-1.5 bg-line hover:bg-muted'
-            }`}
-          />
+            className="flex h-8 items-center px-0.5"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-all ${
+                i === at ? 'w-7 bg-brand' : 'w-1.5 bg-line'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

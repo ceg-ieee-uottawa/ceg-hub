@@ -51,6 +51,7 @@ export const en: Copy = {
   },
 
   campusAlt: 'The engineering building at dusk, its glass front lit from inside',
+  menuLabel: 'Menu',
   doorsLabel: 'Start here',
 
   communityHero: {

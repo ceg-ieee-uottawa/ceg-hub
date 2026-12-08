@@ -10,6 +10,19 @@ export default function Header() {
 
   // transparent over the hero, solid once we are past it
   const [stuck, setStuck] = useState(false)
+  // the phone has no room for the three links, so they fold into a panel
+  const [open, setOpen] = useState(false)
+
+  // a tap on a link changes the route, which is when the panel should go
+  useEffect(() => setOpen(false), [route])
+
+  // nothing behind the panel scrolls while it is open
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 24)
@@ -67,6 +80,53 @@ export default function Header() {
             <span className="hidden md:inline">{copy.join.headerCta}</span>
             <span className="md:hidden">{copy.join.cta}</span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((was) => !was)}
+            aria-label={copy.menuLabel}
+            aria-expanded={open}
+            className="-mr-2 flex h-10 w-10 items-center justify-center md:hidden"
+          >
+            <span className="relative block h-4 w-6">
+              <span
+                className={`absolute inset-x-0 block h-0.5 bg-ink transition-transform duration-200 ${
+                  open ? 'top-1.5 rotate-45' : 'top-0'
+                }`}
+              />
+              <span
+                className={`absolute inset-x-0 top-1.5 block h-0.5 bg-ink transition-opacity duration-200 ${
+                  open ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <span
+                className={`absolute inset-x-0 block h-0.5 bg-ink transition-transform duration-200 ${
+                  open ? 'top-1.5 -rotate-45' : 'top-3'
+                }`}
+              />
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      {/* the panel, under the bar, as tall as what is in it */}
+      <div
+        className={`overflow-hidden border-t border-line bg-bg/95 backdrop-blur transition-[max-height] duration-300 md:hidden ${
+          open ? 'max-h-80' : 'max-h-0 border-t-0'
+        }`}
+      >
+        <nav className="shell flex flex-col py-2">
+          {shared.doors.map((door) => (
+            <Link
+              key={door.to}
+              to={door.to}
+              className={`border-b border-line py-4 font-display text-sm uppercase tracking-[0.18em] last:border-b-0 ${
+                route === door.to ? 'text-brand' : 'text-ink'
+              }`}
+            >
+              {copy.pages[door.id].nav}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

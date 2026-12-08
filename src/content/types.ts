@@ -87,6 +87,7 @@ export type Copy = {
   }
 
   doorsLabel: string
+  menuLabel: string
   campusAlt: string
 
   communityHero: { eyebrow: string; title: string; mark: string; line: string; alt: string }

@@ -46,12 +46,14 @@ export default function Split({
     </Reveal>
   )
 
+  // on a phone the picture always comes first, whichever side it takes on a
+  // wide screen
   const picture = (
-    <Reveal delay={flip ? 120 : 0}>
+    <Reveal delay={flip ? 120 : 0} className="order-first md:order-none">
       <div className={`relative ${flip ? 'md:mt-10' : 'md:mb-10'}`}>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-sm border border-brand/35"
+          className="pointer-events-none absolute inset-0 hidden translate-x-4 translate-y-4 rounded-sm border border-brand/35 md:block"
         />
         <div className="relative">{media}</div>
       </div>
