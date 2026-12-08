@@ -74,7 +74,7 @@ export const fr: Copy = {
   riscv: {
     eyebrow: 'Chaque mois',
     title: 'RISC-V Ottawa',
-    line: "RISC-V est un jeu d'instructions ouvert: le contrat entre un processeur et le logiciel qui tourne dessus, publié pour que n'importe qui puisse bâtir dessus, sans licence à acheter. Ottawa conçoit du silicium autour, et une fois par mois les gens qui le font donnent une conférence, écoutent les nouvelles des projets et répondent aux questions des étudiants dans la même salle. Nous l'organisons avec la communauté RISC-V d'Ottawa, et tout le monde peut entrer.",
+    line: "RISC-V est un jeu d'instructions ouvert : le contrat entre un processeur et le logiciel qui tourne dessus, publié pour que n'importe qui puisse bâtir dessus, sans licence à acheter. Le groupe est né de notre propre conférence, de gens qui s'y sont rencontrés. Ottawa conçoit du silicium autour de RISC-V, et une fois par mois les gens qui le font donnent une conférence, écoutent les projets en cours et répondent aux questions des étudiants. Tout le monde peut entrer.",
     alt: "L'affiche d'une rencontre RISC-V Ottawa",
     site: 'riscvottawa.ca',
     luma: 'Prochaine rencontre',

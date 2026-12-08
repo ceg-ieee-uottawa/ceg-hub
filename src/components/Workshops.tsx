@@ -12,7 +12,7 @@ export default function Workshops() {
     <Split
       id="workshops"
       flip
-      index="03 / 04"
+      index="02 / 03"
       eyebrow={w.eyebrow}
       title={w.title}
       line={w.line}

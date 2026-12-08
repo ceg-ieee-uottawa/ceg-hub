@@ -78,7 +78,7 @@ export const en: Copy = {
   riscv: {
     eyebrow: 'Every month',
     title: 'RISC-V Ottawa',
-    line: 'RISC-V is an open instruction set: the contract between a processor and the software on it, published for anyone to build on, with no licence to buy. Ottawa designs silicon around it, and once a month the people doing that give a talk, hear project updates and take questions from undergraduates in the same room. We run it with the Ottawa RISC-V community, and anyone can walk in.',
+    line: 'RISC-V is an open instruction set: the contract between a processor and the software on it, published for anyone to build on, with no licence to buy. The group started at our own conference, from people who met each other in that room. Ottawa designs silicon around it, and once a month the people doing that give a talk, hear project updates and take questions from undergraduates. Anyone can walk in.',
     alt: 'The poster for a RISC-V Ottawa meetup',
     site: 'riscvottawa.ca',
     luma: 'Next meetup',

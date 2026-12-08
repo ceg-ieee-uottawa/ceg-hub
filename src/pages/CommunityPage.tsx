@@ -1,7 +1,6 @@
 import CommunityHero from '../components/CommunityHero'
 import Gallery from '../components/Gallery'
 import Team from '../components/Team'
-import Conference from '../components/Conference'
 import RiscV from '../components/RiscV'
 import Workshops from '../components/Workshops'
 import IndustryDay from '../components/IndustryDay'
@@ -21,7 +20,6 @@ export default function CommunityPage() {
         <CommunityHero />
         <Gallery />
         <Team />
-        <Conference />
         <RiscV />
         <Workshops />
         <IndustryDay />

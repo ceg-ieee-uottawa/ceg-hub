@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+
 // The traces from the posters. Right angles and 45 degree corners, a lit pad
 // at the end of a run, a few loose squares and rings. Everything here is
 // decoration, so the whole thing is hidden from screen readers.
@@ -35,8 +37,29 @@ const CHIPS: [number, number][] = [
 ]
 
 export default function CircuitField({ className = '' }: { className?: string }) {
+  const svg = useRef<SVGSVGElement>(null)
+  const [on, setOn] = useState(false)
+
+  // it draws the first time it is scrolled to, and stays drawn after
+  useEffect(() => {
+    const el = svg.current
+    if (!el) return
+    const eye = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setOn(true)
+          eye.disconnect()
+        }
+      },
+      { threshold: 0.08 },
+    )
+    eye.observe(el)
+    return () => eye.disconnect()
+  }, [])
+
   return (
     <svg
+      ref={svg}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
       viewBox="0 0 1200 800"
@@ -53,7 +76,7 @@ export default function CircuitField({ className = '' }: { className?: string })
             strokeLinecap="square"
             strokeDasharray="1600"
             strokeDashoffset="1600"
-            style={{ animation: `trace-draw 3.8s ease-out ${i * 0.22}s forwards` }}
+            style={on ? { animation: `trace-draw 3.8s ease-out ${i * 0.22}s forwards` } : undefined}
           />
           <circle
             cx={t.pad[0]}
@@ -61,7 +84,7 @@ export default function CircuitField({ className = '' }: { className?: string })
             r={9}
             fill="hsl(var(--brand))"
             className="pad"
-            style={{ animation: `pad-pulse 4s ease-in-out ${i * 0.3}s infinite` }}
+            style={on ? { animation: `pad-pulse 4s ease-in-out ${i * 0.3}s infinite` } : { opacity: 0 }}
           />
         </g>
       ))}
