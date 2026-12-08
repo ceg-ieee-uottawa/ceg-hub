@@ -5,7 +5,7 @@ import { asset } from '../lib/asset'
 // red outline the posters use.
 export default function Clip({ src, poster }: { src: string; poster: string }) {
   return (
-    <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+    <div className="relative mx-auto w-fit max-w-full">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 translate-x-5 translate-y-5 rounded-sm border border-brand/40"
@@ -19,7 +19,7 @@ export default function Clip({ src, poster }: { src: string; poster: string }) {
           loop
           playsInline
           preload="metadata"
-          className="aspect-[3/4] w-full object-cover"
+          className="mx-auto max-h-[58vh] w-auto max-w-full object-contain"
         />
       </figure>
     </div>

@@ -63,6 +63,14 @@ export const en: Copy = {
     title: 'Workshops',
     line: 'Verilog and FPGA boards, taught from the gate up by students who took the same courses a year earlier. Nobody is expected to arrive knowing it.',
     alt: 'A student at a laptop with an FPGA board wired on the desk',
+    tags: [
+      'Gates and flip-flops',
+      'Verilog',
+      'Testbenches',
+      'Basys 3 boards',
+      'State machines',
+      'Timing',
+    ],
   },
 
   riscv: {
@@ -172,14 +180,9 @@ export const en: Copy = {
         meta: 'A meetup every month',
       },
       ceed: {
-        title: 'CEED workshops',
-        line: 'Soldering, 3D printing, laser cutting and microcontrollers, taught hands on at the Centre for Entrepreneurship and Engineering Design. Open to every engineering student.',
-        meta: 'Through the term',
-      },
-      kelpie: {
-        title: 'Kelpie Robotics',
-        line: 'An underwater vehicle built for the MATE ROV competition, with its own electronics subteam. It runs outside the faculty list of competitive teams.',
-        meta: 'MATE ROV, every spring',
+        title: 'CEED',
+        line: 'Eight prototyping spaces, and training on the machines in them: soldering, 3D printing, laser cutting, lathes, microcontrollers. Engineering students are members already, through the ancillary fee.',
+        meta: 'Workshops through the term',
       },
       fpga: {
         title: 'FPGA Challenge at uOttaHack',
@@ -270,7 +273,7 @@ export const en: Copy = {
 
   join: {
     title: 'Join the uOttawa computer engineering community!',
-    line: 'Come to one workshop. That is the whole barrier.',
+    line: 'Come to one workshop and you are in. Nobody is asked what they already know.',
     cta: 'Join',
     headerCta: 'Join our community!',
   },

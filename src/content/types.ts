@@ -91,7 +91,14 @@ export type Copy = {
 
   communityHero: { eyebrow: string; title: string; mark: string; line: string; alt: string }
 
-  workshops: { eyebrow: string; title: string; line: string; alt: string }
+  workshops: {
+    eyebrow: string
+    title: string
+    line: string
+    alt: string
+    // what a term of workshops actually covers, shown as a row of tags
+    tags: string[]
+  }
 
   riscv: {
     eyebrow: string

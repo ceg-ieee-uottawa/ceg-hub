@@ -37,10 +37,20 @@ export const shared: Shared = {
     linkedin: 'https://www.linkedin.com/company/riscv-ottawa/',
   },
 
-  // The professors block is waiting on a list we are happy with. The research
-  // so far is in _claude/faculty-shortlist.md, photographs beside it. Put
-  // entries back here and the section fills itself in.
-  faculty: [],
+  // Faculty photographs come from the uOttawa directory pages linked here.
+  // More names are shortlisted in _claude/faculty-shortlist.md.
+  faculty: [
+    {
+      id: 'bolic',
+      photo: '/faculty/bolic.jpg',
+      href: 'https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/miodrag-bolic',
+    },
+    {
+      id: 'abielmona',
+      photo: '/faculty/abielmona.jpg',
+      href: 'https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/rami-abielmona',
+    },
+  ],
 
   // `upcoming.href` is this year's Luma. Leave it empty and the button falls
   // back to the calendar. When an edition is over, move it into `past` with
@@ -116,10 +126,8 @@ export const shared: Shared = {
     {
       id: 'ceed',
       image: '/opportunities/ceed.jpg',
-      href: 'https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design/workshops',
+      href: 'https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design',
     },
-    // no picture we can publish yet, so the card draws the board instead
-    { id: 'kelpie', href: 'https://kelpie-site.pages.dev/' },
   ],
 
   // one picture per kind of work. these four come from Unsplash; every other

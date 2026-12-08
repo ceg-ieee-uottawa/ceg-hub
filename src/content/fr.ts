@@ -59,6 +59,14 @@ export const fr: Copy = {
     title: 'Ateliers',
     line: "Verilog et cartes FPGA, à partir de la porte logique, enseignés par des étudiants qui ont suivi les mêmes cours un an plus tôt. Personne n'est censé arriver en sachant déjà.",
     alt: "Un étudiant devant un portable, une carte FPGA câblée sur le bureau",
+    tags: [
+      'Portes et bascules',
+      'Verilog',
+      'Bancs de test',
+      'Cartes Basys 3',
+      'Machines à états',
+      'Chronologie',
+    ],
   },
 
   riscv: {
@@ -168,14 +176,9 @@ export const fr: Copy = {
         meta: 'Une rencontre chaque mois',
       },
       ceed: {
-        title: 'Ateliers du CEED',
-        line: "Soudure, impression 3D, découpe au laser et microcontrôleurs, enseignés en atelier au Centre d'entrepreneuriat et de conception en génie. Ouverts à tous les étudiants en génie.",
-        meta: 'Pendant la session',
-      },
-      kelpie: {
-        title: 'Kelpie Robotics',
-        line: "Un véhicule sous-marin bâti pour le concours MATE ROV, avec sa propre sous-équipe en électronique. L'équipe ne figure pas sur la liste des équipes compétitives de la faculté.",
-        meta: 'MATE ROV, chaque printemps',
+        title: 'CEED',
+        line: "Huit espaces de prototypage, et la formation sur les machines qui s'y trouvent: soudure, impression 3D, découpe au laser, tours, microcontrôleurs. Les étudiants en génie en sont déjà membres, par les frais accessoires.",
+        meta: 'Ateliers pendant la session',
       },
       fpga: {
         title: 'Défi FPGA à uOttaHack',
@@ -265,7 +268,7 @@ export const fr: Copy = {
 
   join: {
     title: "Rejoins la communauté de génie informatique de l'Université d'Ottawa!",
-    line: "Viens à un seul atelier. C'est toute la barrière.",
+    line: "Viens à un atelier et tu es des nôtres. On ne demande à personne ce qu'il sait déjà.",
     cta: 'Rejoindre',
     headerCta: 'Rejoins notre communauté!',
   },

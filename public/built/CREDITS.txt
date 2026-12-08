@@ -9,6 +9,6 @@ chips.jpg      unsplash.com/photos/c17d41830450
 
 One more, in public/opportunities:
 
-ceed.jpg       unsplash.com/photos/rP30_20fDpw
+ceed.jpg       the CEED logo, from the Faculty of Engineering site
 
 Every other photograph on the site is the chapter's own.

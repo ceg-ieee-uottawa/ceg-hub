@@ -124,7 +124,10 @@ export default function Carousel({
               alt={i < slides.length ? (alts[slide.id] ?? '') : ''}
               loading={i < slides.length * 2 ? 'eager' : 'lazy'}
               draggable={false}
-              className="h-full w-full object-contain"
+              // the picture in front pushes slowly in while it is held
+              className={`h-full w-full object-contain ${
+                paused ? '' : 'motion-safe:animate-creep'
+              }`}
             />
           </figure>
         ))}

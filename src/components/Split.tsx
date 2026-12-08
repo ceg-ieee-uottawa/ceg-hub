@@ -31,7 +31,7 @@ export default function Split({
 }) {
   const words = (
     <Reveal delay={flip ? 0 : 120}>
-      <div className={flip ? '' : 'md:pt-20'}>
+      <div>
         <p className="flex items-baseline gap-4 eyebrow">
           {index && <span className="text-muted">{index}</span>}
           {eyebrow}
@@ -48,7 +48,7 @@ export default function Split({
 
   const picture = (
     <Reveal delay={flip ? 120 : 0}>
-      <div className={`relative ${flip ? 'md:pt-20' : ''}`}>
+      <div className={`relative ${flip ? 'md:mt-10' : 'md:mb-10'}`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-sm border border-brand/35"
@@ -60,7 +60,7 @@ export default function Split({
 
   return (
     <Section id={id} band={band} tight>
-      <div className="shell grid gap-10 border-t border-line pt-12 md:grid-cols-2 md:items-start">
+      <div className="shell grid gap-10 border-t border-line pt-12 md:grid-cols-2 md:items-center">
         {flip ? words : picture}
         {flip ? picture : words}
       </div>

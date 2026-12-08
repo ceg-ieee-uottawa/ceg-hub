@@ -21,8 +21,8 @@ export default function CommunityPage() {
       <RiscV />
       <Workshops />
       <IndustryDay />
-      <Join />
       <Events />
+      <Join />
     </>
   )
 }

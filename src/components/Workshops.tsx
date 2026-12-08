@@ -16,6 +16,18 @@ export default function Workshops() {
       eyebrow={w.eyebrow}
       title={w.title}
       line={w.line}
+      below={
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {w.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-sm border border-line px-4 py-2 font-display text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:border-brand hover:text-brand"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      }
       media={
         <figure className="overflow-hidden rounded-sm border border-line">
           <img

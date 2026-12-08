@@ -18,7 +18,7 @@ export default function Join() {
   const { copy } = useLang()
 
   return (
-    <section id="join" className="relative overflow-hidden border-t border-line py-20 md:py-24">
+    <section id="join" className="relative overflow-hidden border-t border-line py-14 md:py-16">
       <CircuitField className="opacity-40" />
       <div className="bloom absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2" />
 
@@ -28,8 +28,8 @@ export default function Join() {
             className="mx-auto max-w-4xl font-display text-[clamp(2rem,5.5vw,4.25rem)] font-semibold normal-case leading-[1.02]">
             {copy.join.title}
           </h2>
-          <div className="title-rule mx-auto mt-6" />
-          <p className="mx-auto mt-8 max-w-lg text-balance text-xl text-ink md:text-2xl">
+          <div className="title-rule mx-auto mt-5" />
+          <p className="mx-auto mt-6 max-w-lg text-balance text-lg text-ink md:text-xl">
             {copy.join.line}
           </p>
         </Reveal>
@@ -39,14 +39,14 @@ export default function Join() {
             href={joinHref}
             target="_blank"
             rel="noreferrer"
-            className="mt-10 inline-block rounded-sm bg-brand px-12 py-5 font-display text-base uppercase tracking-[0.22em] text-ink transition-transform hover:scale-[1.05]"
+            className="mt-8 inline-block rounded-sm bg-brand px-12 py-4 font-display text-base uppercase tracking-[0.22em] text-ink transition-transform hover:scale-[1.05]"
           >
             {copy.join.cta}
           </a>
         </Reveal>
 
         <Reveal delay={200}>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             {channels.map((c) => (
               <a
                 key={c.label}
