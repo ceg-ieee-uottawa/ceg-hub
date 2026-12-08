@@ -7,6 +7,25 @@ import Section from './Section'
 
 // The three ways into the site, picture first. These are the header's pages,
 // read out of the same place, so the two can never disagree.
+// the arrow travels with the last word, so a name that wraps never leaves it
+// alone on a line of its own
+function label(text: string) {
+  const cut = text.lastIndexOf(' ')
+  const head = cut < 0 ? '' : text.slice(0, cut + 1)
+  const tail = cut < 0 ? text : text.slice(cut + 1)
+  return (
+    <>
+      {head}
+      <span className="whitespace-nowrap">
+        {tail}
+        <span className="ml-3 inline-block text-brand transition-transform group-hover:translate-x-1">
+          &rarr;
+        </span>
+      </span>
+    </>
+  )
+}
+
 export default function Doors() {
   const { copy } = useLang()
 
@@ -33,10 +52,7 @@ export default function Doors() {
                   </div>
                   <div className="p-6">
                     <h2 className="font-display text-2xl tracking-wide">
-                      {page.card ?? page.nav}
-                      <span className="ml-3 inline-block text-brand transition-transform group-hover:translate-x-1">
-                        &rarr;
-                      </span>
+                      {label(page.card ?? page.nav)}
                     </h2>
                     <p className="mt-3 text-sm text-muted">{page.line}</p>
                   </div>
