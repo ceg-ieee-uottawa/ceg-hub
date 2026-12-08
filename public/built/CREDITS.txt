@@ -9,6 +9,6 @@ chips.jpg      unsplash.com/photos/c17d41830450
 
 One more, in public/opportunities:
 
-fpga.jpg       unsplash.com/photos/yYWOYeX-jLY
+ceed.jpg       unsplash.com/photos/rP30_20fDpw
 
 Every other photograph on the site is the chapter's own.

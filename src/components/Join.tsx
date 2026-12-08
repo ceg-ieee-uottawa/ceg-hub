@@ -18,13 +18,14 @@ export default function Join() {
   const { copy } = useLang()
 
   return (
-    <section id="join" className="relative overflow-hidden border-t border-line py-24 md:py-32">
+    <section id="join" className="relative overflow-hidden border-t border-line py-20 md:py-24">
       <CircuitField className="opacity-40" />
       <div className="bloom absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2" />
 
       <div className="shell relative text-center">
         <Reveal>
-          <h2 className="font-display text-[clamp(3rem,12vw,9rem)] font-bold leading-none">
+          <h2 // sentence case here, so the small u in uOttawa survives
+            className="mx-auto max-w-4xl font-display text-[clamp(2rem,5.5vw,4.25rem)] font-semibold normal-case leading-[1.02]">
             {copy.join.title}
           </h2>
           <div className="title-rule mx-auto mt-6" />

@@ -1,12 +1,12 @@
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
-import { asset } from '../lib/asset'
 import CircuitField from './CircuitField'
+import Clip from './Clip'
 import Reveal from './Reveal'
+import marked from './Marked'
 
-// The top of the community page. The words take the left of the frame and the
-// picture stands in a panel on the right, lit and whole, rather than being
-// washed out under the type.
+// The top of the community page: the question on the left, somebody building
+// something on the right.
 export default function CommunityHero() {
   const { copy } = useLang()
   const h = copy.communityHero
@@ -25,12 +25,12 @@ export default function CommunityHero() {
       <div className="bloom absolute -right-40 -top-52 h-[40rem] w-[40rem] opacity-80" />
       <div className="dot-grid absolute bottom-10 left-0 h-36 w-36 opacity-20" />
 
-      <div className="shell relative z-10 grid items-center gap-12 pb-20 pt-32 md:grid-cols-[1.05fr_1fr] md:pb-28 md:pt-40">
+      <div className="shell relative z-10 grid items-center gap-12 pb-16 pt-32 md:grid-cols-[1.15fr_1fr] md:pb-20 md:pt-40">
         <Reveal>
           <div>
             <p className="eyebrow mb-5">{h.eyebrow}</p>
-            <h1 className="font-display text-[clamp(2.1rem,5.8vw,4.5rem)] font-semibold leading-[1.02]">
-              {h.title}
+            <h1 className="font-display text-[clamp(2.1rem,5.6vw,4.25rem)] font-semibold leading-[1.02]">
+              {marked(h.title, h.mark)}
             </h1>
             <div className="title-rule mt-6" />
             <p className="mt-6 max-w-lg text-balance text-lg text-muted">{h.line}</p>
@@ -38,19 +38,7 @@ export default function CommunityHero() {
         </Reveal>
 
         <Reveal delay={140}>
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 translate-x-5 translate-y-5 rounded-sm border border-brand/40"
-            />
-            <figure className="relative overflow-hidden rounded-sm border border-line">
-              <img
-                src={asset(shared.communityHero.image)}
-                alt={h.alt}
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </figure>
-          </div>
+          <Clip src={shared.communityHero.video} poster={shared.communityHero.poster} />
         </Reveal>
       </div>
     </header>

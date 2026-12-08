@@ -21,7 +21,11 @@ export const shared: Shared = {
 
   // the picture at the top of the community page, and the one beside the
   // workshops block
-  communityHero: { image: '/built/optical.jpg' },
+  communityHero: { video: '/video/tinkering.mp4', poster: '/video/tinkering.jpg' },
+
+  // the strip above the footer, and the clip beside the opportunities title
+  campus: { image: '/brand/campus.jpg' },
+  opportunitiesHero: { video: '/video/display.mp4', poster: '/video/display.jpg' },
   workshops: { image: '/gallery/verilog.jpg' },
 
   // RISC-V Ottawa is ours, so it sits with the community and not with other
@@ -33,19 +37,10 @@ export const shared: Shared = {
     linkedin: 'https://www.linkedin.com/company/riscv-ottawa/',
   },
 
-  // Faculty photographs come from the uOttawa directory pages linked here.
-  faculty: [
-    {
-      id: 'bolic',
-      photo: '/faculty/bolic.jpg',
-      href: 'https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/miodrag-bolic',
-    },
-    {
-      id: 'abielmona',
-      photo: '/faculty/abielmona.jpg',
-      href: 'https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/rami-abielmona',
-    },
-  ],
+  // The professors block is waiting on a list we are happy with. The research
+  // so far is in _claude/faculty-shortlist.md, photographs beside it. Put
+  // entries back here and the section fills itself in.
+  faculty: [],
 
   // `upcoming.href` is this year's Luma. Leave it empty and the button falls
   // back to the calendar. When an edition is over, move it into `past` with
@@ -118,15 +113,45 @@ export const shared: Shared = {
       href: 'https://discord.com/channels/1307579156132921405/1307579156132921408',
     },
     { id: 'fpga', image: '/opportunities/fpga.jpg', href: 'https://uottahack.ca/' },
+    {
+      id: 'ceed',
+      image: '/opportunities/ceed.jpg',
+      href: 'https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design/workshops',
+    },
+    // no picture we can publish yet, so the card draws the board instead
+    { id: 'kelpie', href: 'https://kelpie-site.pages.dev/' },
   ],
 
   // one picture per kind of work. these four come from Unsplash; every other
   // photograph on the site is ours. see public/built/CREDITS.txt.
   built: [
-    { id: 'optical', image: '/built/optical.jpg' },
-    { id: 'broadcast', image: '/built/broadcast.jpg' },
-    { id: 'embedded', image: '/built/embedded.jpg' },
-    { id: 'chips', image: '/built/chips.jpg' },
+    {
+      id: 'optical',
+      image: '/built/optical.jpg',
+      companies: [
+        { name: 'Ciena', href: 'https://www.ciena.com/' },
+        { name: 'Nokia', href: 'https://www.nokia.com/' },
+        { name: 'Ranovus', href: 'https://ranovus.com/' },
+      ],
+    },
+    {
+      id: 'broadcast',
+      image: '/built/broadcast.jpg',
+      companies: [{ name: 'Ross Video', href: 'https://www.rossvideo.com/' }],
+    },
+    {
+      id: 'embedded',
+      image: '/built/embedded.jpg',
+      companies: [
+        { name: 'BlackBerry QNX', href: 'https://blackberry.qnx.com/' },
+        { name: 'Ribbon', href: 'https://ribboncommunications.com/' },
+      ],
+    },
+    {
+      id: 'chips',
+      image: '/built/chips.jpg',
+      companies: [{ name: 'Synopsys', href: 'https://www.synopsys.com/' }],
+    },
   ],
 
   // Give one an href and a date and it stops being a draft.

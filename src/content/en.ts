@@ -28,8 +28,9 @@ export const en: Copy = {
     },
     opportunities: {
       nav: 'Opportunities',
-      title: 'Teams, clubs and competitions',
-      line: 'A rover, a submarine, a rocket, an FPGA challenge over one weekend.',
+      title: 'Careers, teams and competitions',
+      mark: 'teams',
+      line: 'The companies up the highway, a rover, a submarine, a rocket, and an FPGA challenge over one weekend.',
     },
     degree: {
       nav: 'Degree',
@@ -46,13 +47,15 @@ export const en: Copy = {
     cta: 'Join us',
   },
 
+  campusAlt: 'The engineering building at dusk, its glass front lit from inside',
   doorsLabel: 'Start here',
 
   communityHero: {
     eyebrow: 'Kanata North to campus',
-    title: 'What it is to be a computer engineer',
+    title: 'What does it mean to be a computer engineer?',
+    mark: 'computer engineer',
     line: 'The board under the screen, the logic inside the chip, the code that runs before an operating system does. Four years of it here, and a city that hires for it twenty minutes up the highway.',
-    alt: 'Lit optical fibre, the strands spreading out of the bundle',
+    alt: 'A student soldering at a table, leads and tape spread around the board',
   },
 
   workshops: {
@@ -65,7 +68,7 @@ export const en: Copy = {
   riscv: {
     eyebrow: 'Every month',
     title: 'RISC-V Ottawa',
-    line: 'A feature talk, project updates, and people who design silicon for a living in the same room as undergraduates. We run it with the Ottawa RISC-V community, and anyone can walk in.',
+    line: 'RISC-V is an open instruction set: the contract between a processor and the software on it, published for anyone to build on, with no licence to buy. Ottawa designs silicon around it, and once a month the people doing that give a talk, hear project updates and take questions from undergraduates in the same room. We run it with the Ottawa RISC-V community, and anyone can walk in.',
     alt: 'The poster for a RISC-V Ottawa meetup',
     site: 'riscvottawa.ca',
     luma: 'Next meetup',
@@ -75,7 +78,8 @@ export const en: Copy = {
   faculty: {
     eyebrow: 'Who teaches it',
     title: 'The bosses of CEG',
-    line: 'Two names worth knowing before you pick a fourth year project.',
+    line: 'The professors worth knowing before you pick a fourth year project.',
+    waiting: 'More to come.',
     people: {
       bolic: {
         name: 'Miodrag Bolić',
@@ -128,7 +132,7 @@ export const en: Copy = {
   team: {
     eyebrow: 'The team',
     title: 'Built by students',
-    line: 'An executive of undergraduates runs every event on this page. The roles turn over each spring, and the applications go out on Instagram.',
+    line: 'Everything on this page is built by students who think the fastest way to learn hardware is beside somebody else doing it. We are engineers, designers and builders, and we take anybody who wants to make something and has not been shown how yet. The roles turn over each spring and the call goes out on Instagram.',
     alts: {
       poster: 'The chapter executive on the steps, under the CEGSC letters',
       stairwell: 'The executive in the engineering building walkway',
@@ -167,6 +171,16 @@ export const en: Copy = {
         line: 'A feature talk, project updates and people who design silicon for a living. Anyone can walk in.',
         meta: 'A meetup every month',
       },
+      ceed: {
+        title: 'CEED workshops',
+        line: 'Soldering, 3D printing, laser cutting and microcontrollers, taught hands on at the Centre for Entrepreneurship and Engineering Design. Open to every engineering student.',
+        meta: 'Through the term',
+      },
+      kelpie: {
+        title: 'Kelpie Robotics',
+        line: 'An underwater vehicle built for the MATE ROV competition, with its own electronics subteam. It runs outside the faculty list of competitive teams.',
+        meta: 'MATE ROV, every spring',
+      },
       fpga: {
         title: 'FPGA Challenge at uOttaHack',
         line: 'Ross Video brings video processing in SystemVerilog to uOttaHack, with their own engineers mentoring through the weekend.',
@@ -182,22 +196,18 @@ export const en: Copy = {
     groups: {
       optical: {
         title: 'Optical networking',
-        names: 'Ciena, Nokia, Ranovus',
         alt: 'Fibre strands lit up inside a patch panel',
       },
       broadcast: {
         title: 'Broadcast hardware',
-        names: 'Ross Video',
         alt: 'A broadcast control surface with its faders and monitors',
       },
       embedded: {
         title: 'Embedded systems',
-        names: 'BlackBerry QNX, Ribbon',
         alt: 'A microcontroller board wired on a bench',
       },
       chips: {
         title: 'Chip design tools',
-        names: 'Synopsys',
         alt: 'A silicon die under magnification',
       },
     },
@@ -247,7 +257,7 @@ export const en: Copy = {
 
   events: {
     eyebrow: 'Luma',
-    title: 'What is next',
+    title: 'Upcoming events',
     empty: 'Nothing scheduled right now.',
     subscribe: 'Subscribe to the calendar',
   },
@@ -259,8 +269,8 @@ export const en: Copy = {
   },
 
   join: {
-    title: 'Join us',
-    line: 'Join the uOttawa computer engineering community!',
+    title: 'Join the uOttawa computer engineering community!',
+    line: 'Come to one workshop. That is the whole barrier.',
     cta: 'Join',
     headerCta: 'Join our community!',
   },

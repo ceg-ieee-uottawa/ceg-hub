@@ -12,7 +12,7 @@ export default function IndustryDay() {
   return (
     <Split
       id="industry-day"
-      band
+      index="04 / 04"
       eyebrow={d.eyebrow}
       title={d.title}
       line={d.line}

@@ -5,9 +5,14 @@ import { asset } from '../lib/asset'
 import Reveal from './Reveal'
 import Section from './Section'
 
-// The strip creeps along on its own and stops the moment the pointer lands on
-// it, and then it is an ordinary scroller: wheel it, drag it, flick it. The
-// photos are listed twice so the loop has no seam.
+// The strip moves a picture at a time. It holds, pushing slowly in on what
+// is in front of it, then slides quickly to the next one.
+// The pointer stops the whole thing and hands it over: it is an ordinary
+// scroller underneath, so the wheel and a drag both work.
+//
+// The photos are listed twice so the run has no end.
+const HOLD = 2600 // how long a picture is held, in ms
+
 export default function Gallery() {
   const { copy } = useLang()
   const track = useRef<HTMLDivElement>(null)
@@ -19,20 +24,21 @@ export default function Gallery() {
     if (!el || paused) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    let frame = 0
-    const tick = () => {
-      // half the track is one full copy of the photos, so wrapping there is
-      // invisible
+    const timer = setInterval(() => {
+      const card = el.children[1] as HTMLElement | undefined
+      if (!card) return
+      const stride = card.offsetWidth + 16 // the gap
       const half = el.scrollWidth / 2
-      el.scrollLeft = el.scrollLeft >= half ? el.scrollLeft - half : el.scrollLeft + 0.5
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
+      const next = el.scrollLeft + stride
+      // wrap in the middle of the run, where the second copy begins
+      if (next >= half) el.scrollLeft = next - half
+      else el.scrollTo({ left: next, behavior: 'smooth' })
+    }, HOLD)
+    return () => clearInterval(timer)
   }, [paused])
 
   return (
-    <Section>
+    <Section tight>
       <div className="shell">
         <Reveal>
           <h2 className="font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">
@@ -43,7 +49,7 @@ export default function Gallery() {
       </div>
 
       <div
-        className="relative mt-10"
+        className="relative mt-8"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -65,11 +71,17 @@ export default function Gallery() {
                 alt={i < shared.gallery.length ? (copy.gallery.alts[photo.id] ?? '') : ''}
                 loading="lazy"
                 draggable={false}
-                className="h-full w-full object-cover opacity-85 transition duration-700 hover:opacity-100"
+                className={`h-full w-full object-cover opacity-85 transition-opacity duration-700 hover:opacity-100 ${
+                  paused ? '' : 'motion-safe:animate-creep'
+                }`}
               />
             </figure>
           ))}
         </div>
+      </div>
+
+      <div className="shell">
+        <div className="title-rule mt-8 w-full opacity-70" />
       </div>
     </Section>
   )

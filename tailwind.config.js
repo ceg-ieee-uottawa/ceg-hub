@@ -22,8 +22,13 @@ export default {
       keyframes: {
         // the gallery strip. half the distance, because the photos are listed twice
         marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+        // the slow push into a picture while the strip holds on it
+        creep: { '0%': { transform: 'scale(1)' }, '100%': { transform: 'scale(1.07)' } },
       },
-      animation: { marquee: 'marquee 48s linear infinite' },
+      animation: {
+        marquee: 'marquee 48s linear infinite',
+        creep: 'creep 2.6s ease-out infinite alternate',
+      },
     },
   },
   plugins: [],

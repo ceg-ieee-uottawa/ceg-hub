@@ -19,7 +19,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`relative ${tight ? 'py-12 md:py-16' : 'py-16 md:py-24'} ${
+      className={`relative ${tight ? 'py-8 md:py-10' : 'py-12 md:py-16'} ${
         band ? 'border-y border-line bg-surface/40' : ''
       } ${className}`}
     >

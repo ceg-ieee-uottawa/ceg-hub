@@ -18,7 +18,7 @@ export default function RiscV() {
   return (
     <Split
       id="riscv"
-      flip
+      index="02 / 04"
       eyebrow={r.eyebrow}
       title={r.title}
       line={r.line}

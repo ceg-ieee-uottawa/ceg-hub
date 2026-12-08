@@ -24,8 +24,9 @@ export const fr: Copy = {
     },
     opportunities: {
       nav: 'Occasions',
-      title: 'Équipes, clubs et concours',
-      line: 'Un rover, un sous-marin, une fusée, un défi FPGA en une fin de semaine.',
+      title: 'Carrières, équipes et concours',
+      mark: 'équipes',
+      line: "Les entreprises sur l'autoroute, un rover, un sous-marin, une fusée, et un défi FPGA en une fin de semaine.",
     },
     degree: {
       nav: 'Programme',
@@ -42,13 +43,15 @@ export const fr: Copy = {
     cta: 'Rejoins-nous',
   },
 
+  campusAlt: "Le pavillon de génie au crépuscule, sa façade de verre éclairée de l'intérieur",
   doorsLabel: 'Commence ici',
 
   communityHero: {
     eyebrow: 'De Kanata Nord au campus',
-    title: "Ce que c'est, être ingénieur informatique",
+    title: "Qu'est-ce que ça veut dire, être ingénieur informatique?",
+    mark: 'ingénieur informatique',
     line: "La carte sous l'écran, la logique dans la puce, le code qui tourne avant même le système d'exploitation. Quatre ans de cela ici, et une ville qui embauche pour cela à vingt minutes de route.",
-    alt: 'De la fibre optique allumée, les brins qui sortent du faisceau',
+    alt: 'Un étudiant qui soude à une table, fils et ruban étalés autour de la carte',
   },
 
   workshops: {
@@ -61,7 +64,7 @@ export const fr: Copy = {
   riscv: {
     eyebrow: 'Chaque mois',
     title: 'RISC-V Ottawa',
-    line: "Une conférence vedette, des nouvelles des projets, et des gens qui conçoivent du silicium pour gagner leur vie dans la même salle que des étudiants. Nous l'organisons avec la communauté RISC-V d'Ottawa, et tout le monde peut entrer.",
+    line: "RISC-V est un jeu d'instructions ouvert: le contrat entre un processeur et le logiciel qui tourne dessus, publié pour que n'importe qui puisse bâtir dessus, sans licence à acheter. Ottawa conçoit du silicium autour, et une fois par mois les gens qui le font donnent une conférence, écoutent les nouvelles des projets et répondent aux questions des étudiants dans la même salle. Nous l'organisons avec la communauté RISC-V d'Ottawa, et tout le monde peut entrer.",
     alt: "L'affiche d'une rencontre RISC-V Ottawa",
     site: 'riscvottawa.ca',
     luma: 'Prochaine rencontre',
@@ -71,7 +74,8 @@ export const fr: Copy = {
   faculty: {
     eyebrow: 'Qui enseigne',
     title: 'Les patrons du GI',
-    line: 'Deux noms à connaître avant de choisir un projet de quatrième année.',
+    line: 'Les professeurs à connaître avant de choisir un projet de quatrième année.',
+    waiting: 'La suite arrive.',
     people: {
       bolic: {
         name: 'Miodrag Bolić',
@@ -124,7 +128,7 @@ export const fr: Copy = {
   team: {
     eyebrow: "L'équipe",
     title: 'Bâti par des étudiants',
-    line: "Un exécutif de premier cycle mène chaque événement de cette page. Les postes changent chaque printemps, et les candidatures passent par Instagram.",
+    line: "Tout ce qui est sur cette page est bâti par des étudiants qui pensent que la façon la plus rapide d'apprendre le matériel est à côté de quelqu'un qui le fait. Nous sommes des ingénieurs, des designers et des bâtisseurs, et nous prenons toute personne qui veut fabriquer quelque chose sans qu'on lui ait encore montré comment. Les postes changent chaque printemps et l'appel passe par Instagram.",
     alts: {
       poster: "L'exécutif du chapitre sur les marches, sous les lettres CEGSC",
       stairwell: "L'exécutif dans la passerelle du pavillon de génie",
@@ -163,6 +167,16 @@ export const fr: Copy = {
         line: "Un exposé vedette, des nouvelles des projets, et des gens qui conçoivent du silicium pour vivre. Tout le monde peut entrer.",
         meta: 'Une rencontre chaque mois',
       },
+      ceed: {
+        title: 'Ateliers du CEED',
+        line: "Soudure, impression 3D, découpe au laser et microcontrôleurs, enseignés en atelier au Centre d'entrepreneuriat et de conception en génie. Ouverts à tous les étudiants en génie.",
+        meta: 'Pendant la session',
+      },
+      kelpie: {
+        title: 'Kelpie Robotics',
+        line: "Un véhicule sous-marin bâti pour le concours MATE ROV, avec sa propre sous-équipe en électronique. L'équipe ne figure pas sur la liste des équipes compétitives de la faculté.",
+        meta: 'MATE ROV, chaque printemps',
+      },
       fpga: {
         title: 'Défi FPGA à uOttaHack',
         line: "Ross Video apporte du traitement vidéo en SystemVerilog à uOttaHack, avec ses propres ingénieurs comme mentors toute la fin de semaine.",
@@ -178,22 +192,18 @@ export const fr: Copy = {
     groups: {
       optical: {
         title: 'Réseaux optiques',
-        names: 'Ciena, Nokia, Ranovus',
-        alt: "Des brins de fibre allumés dans un panneau de brassage",
+        alt: 'Des brins de fibre allumés dans un panneau de brassage',
       },
       broadcast: {
         title: 'Matériel de diffusion',
-        names: 'Ross Video',
         alt: 'Une console de diffusion, ses curseurs et ses écrans',
       },
       embedded: {
         title: 'Systèmes embarqués',
-        names: 'BlackBerry QNX, Ribbon',
         alt: 'Une carte à microcontrôleur câblée sur un banc',
       },
       chips: {
         title: 'Outils de conception de puces',
-        names: 'Synopsys',
         alt: 'Une puce de silicium vue au grossissement',
       },
     },
@@ -242,7 +252,7 @@ export const fr: Copy = {
 
   events: {
     eyebrow: 'Luma',
-    title: 'À venir',
+    title: 'Événements à venir',
     empty: 'Rien de prévu pour le moment.',
     subscribe: "S'abonner au calendrier",
   },
@@ -254,8 +264,8 @@ export const fr: Copy = {
   },
 
   join: {
-    title: 'Rejoins-nous',
-    line: "Rejoins la communauté de génie informatique de l'Université d'Ottawa!",
+    title: "Rejoins la communauté de génie informatique de l'Université d'Ottawa!",
+    line: "Viens à un seul atelier. C'est toute la barrière.",
     cta: 'Rejoindre',
     headerCta: 'Rejoins notre communauté!',
   },

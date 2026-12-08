@@ -17,6 +17,7 @@ export default function Split({
   line,
   media,
   below,
+  index,
 }: {
   id?: string
   band?: boolean
@@ -26,11 +27,15 @@ export default function Split({
   line: string
   media: ReactNode
   below?: ReactNode
+  index?: string
 }) {
   const words = (
     <Reveal delay={flip ? 0 : 120}>
       <div className={flip ? '' : 'md:pt-20'}>
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="flex items-baseline gap-4 eyebrow">
+          {index && <span className="text-muted">{index}</span>}
+          {eyebrow}
+        </p>
         <h2 className="mt-4 font-display text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.02]">
           {title}
         </h2>
@@ -54,8 +59,8 @@ export default function Split({
   )
 
   return (
-    <Section id={id} band={band}>
-      <div className="shell grid gap-12 md:grid-cols-2 md:items-start">
+    <Section id={id} band={band} tight>
+      <div className="shell grid gap-10 border-t border-line pt-12 md:grid-cols-2 md:items-start">
         {flip ? words : picture}
         {flip ? picture : words}
       </div>

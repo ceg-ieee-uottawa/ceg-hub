@@ -11,6 +11,8 @@ export default function Workshops() {
   return (
     <Split
       id="workshops"
+      flip
+      index="03 / 04"
       eyebrow={w.eyebrow}
       title={w.title}
       line={w.line}

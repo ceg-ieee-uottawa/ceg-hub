@@ -21,7 +21,7 @@ export default function Built() {
             const group = b.groups[entry.id]
             return (
               <Reveal key={entry.id} delay={i * 90}>
-                <figure className="h-full overflow-hidden rounded-sm border border-line bg-surface">
+                <figure className="card-lift h-full overflow-hidden rounded-sm border border-line bg-surface">
                   <img
                     src={asset(entry.image)}
                     alt={group.alt}
@@ -32,7 +32,19 @@ export default function Built() {
                     <p className="font-display text-sm uppercase tracking-[0.18em] text-brand">
                       {group.title}
                     </p>
-                    <p className="mt-2 font-display text-xl tracking-wide">{group.names}</p>
+                    <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                      {entry.companies.map((company) => (
+                        <a
+                          key={company.name}
+                          href={company.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-display text-xl tracking-wide transition-colors hover:text-brand"
+                        >
+                          {company.name}
+                        </a>
+                      ))}
+                    </p>
                   </figcaption>
                 </figure>
               </Reveal>

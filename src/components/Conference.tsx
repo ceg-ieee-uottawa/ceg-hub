@@ -15,6 +15,7 @@ export default function Conference() {
     <Split
       id="conference"
       flip
+      index="01 / 04"
       eyebrow={c.eyebrow}
       title={c.title}
       line={c.line}

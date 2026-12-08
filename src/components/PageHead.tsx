@@ -1,9 +1,19 @@
+import type { ReactNode } from 'react'
 import CircuitField from './CircuitField'
 import Reveal from './Reveal'
 
 // The block at the top of a page: the page's own title, big, over the board
-// and the bloom, so a page that opens on words still opens on the identity.
-export default function PageHead({ title, line }: { title: string; line: string }) {
+// and the bloom. `media` takes the right of the frame when a page has
+// something to show there.
+export default function PageHead({
+  title,
+  line,
+  media,
+}: {
+  title: ReactNode
+  line: string
+  media?: ReactNode
+}) {
   return (
     <header className="relative overflow-hidden border-b border-line">
       <div
@@ -18,14 +28,22 @@ export default function PageHead({ title, line }: { title: string; line: string 
       <div className="bloom absolute -right-32 -top-48 h-[34rem] w-[34rem] opacity-70" />
       <div className="dot-grid absolute bottom-6 left-0 h-32 w-32 opacity-20" />
 
-      <div className="shell relative z-10 pb-16 pt-32 md:pb-20 md:pt-40">
+      <div
+        className={`shell relative z-10 pb-14 pt-32 md:pt-40 ${
+          media ? 'grid items-center gap-12 md:grid-cols-[1.15fr_1fr] md:pb-20' : 'md:pb-16'
+        }`}
+      >
         <Reveal>
-          <h1 className="max-w-4xl font-display text-[clamp(2.1rem,5.5vw,4.25rem)] font-semibold leading-[1.02]">
-            {title}
-          </h1>
-          <div className="title-rule mt-6" />
-          <p className="mt-6 max-w-xl text-balance text-lg text-muted">{line}</p>
+          <div>
+            <h1 className="max-w-4xl font-display text-[clamp(2.1rem,5.5vw,4.25rem)] font-semibold leading-[1.02]">
+              {title}
+            </h1>
+            <div className="title-rule mt-6" />
+            <p className="mt-6 max-w-xl text-balance text-lg text-muted">{line}</p>
+          </div>
         </Reveal>
+
+        {media && <Reveal delay={140}>{media}</Reveal>}
       </div>
     </header>
   )

@@ -1,20 +1,32 @@
 import PageHead from '../components/PageHead'
-import Opportunities from '../components/Opportunities'
+import Clip from '../components/Clip'
 import Built from '../components/Built'
+import Opportunities from '../components/Opportunities'
 import Join from '../components/Join'
+import marked from '../components/Marked'
+import { shared } from '../content'
 import { useLang } from '../lib/lang'
 
-// Everything around us that a computer engineer here can walk into. Other
-// people run these, so every card is a card and a link and nothing more.
+// The companies first, because that is what the degree is for, then
+// everything around us that a computer engineer here can walk into.
 export default function OpportunitiesPage() {
   const { copy } = useLang()
   const page = copy.pages.opportunities
 
   return (
     <>
-      <PageHead title={page.title} line={page.line} />
-      <Opportunities />
+      <PageHead
+        title={marked(page.title, page.mark)}
+        line={page.line}
+        media={
+          <Clip
+            src={shared.opportunitiesHero.video}
+            poster={shared.opportunitiesHero.poster}
+          />
+        }
+      />
       <Built />
+      <Opportunities />
       <Join />
     </>
   )

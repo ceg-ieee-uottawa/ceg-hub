@@ -15,7 +15,7 @@ export type PhotoRef = { id: string; src: string }
 
 export type CardRef = {
   id: string
-  image: string
+  image?: string // no picture draws the board instead
   href?: string // empty renders the card without a link
 }
 
@@ -38,7 +38,9 @@ export type Shared = {
   hero: { image: string }
   doors: { id: string; to: string; image: string }[]
   workshops: { image: string }
-  communityHero: { image: string }
+  communityHero: { video: string; poster: string }
+  campus: { image: string }
+  opportunitiesHero: { video: string; poster: string }
   riscv: { poster: string; site: string; luma: string; linkedin: string }
   faculty: Person[]
   conference: {
@@ -50,7 +52,11 @@ export type Shared = {
   team: PhotoRef[]
   gallery: PhotoRef[]
   opportunities: CardRef[]
-  built: { id: string; image: string }[]
+  built: {
+    id: string
+    image: string
+    companies: { name: string; href: string }[]
+  }[]
   articles: ArticleRef[]
 }
 
@@ -70,7 +76,7 @@ export type Copy = {
   society: string
 
   // the three pages, named once and used in the header, the doors and the tabs
-  pages: Record<string, { nav: string; title: string; line: string }>
+  pages: Record<string, { nav: string; title: string; mark?: string; line: string }>
 
   hero: {
     titleTop: string
@@ -81,8 +87,9 @@ export type Copy = {
   }
 
   doorsLabel: string
+  campusAlt: string
 
-  communityHero: { eyebrow: string; title: string; line: string; alt: string }
+  communityHero: { eyebrow: string; title: string; mark: string; line: string; alt: string }
 
   workshops: { eyebrow: string; title: string; line: string; alt: string }
 
@@ -100,6 +107,7 @@ export type Copy = {
     eyebrow: string
     title: string
     line: string
+    waiting: string
     people: Record<string, { name: string; role: string; line: string }>
   }
 
@@ -140,7 +148,7 @@ export type Copy = {
     title: string
     line: string
     // keyed by the entry's id in shared.built
-    groups: Record<string, { title: string; names: string; alt: string }>
+    groups: Record<string, { title: string; alt: string }>
   }
 
   degree: {

@@ -17,6 +17,14 @@ export default function Faculty() {
       <div className="shell">
         <SectionTitle eyebrow={f.eyebrow} title={f.title} line={f.line} />
 
+        {shared.faculty.length === 0 && (
+          <Reveal delay={80}>
+            <p className="mt-8 font-display text-2xl uppercase tracking-[0.2em] text-muted">
+              {f.waiting}
+            </p>
+          </Reveal>
+        )}
+
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {shared.faculty.map((person, i) => {
             const words = f.people[person.id]

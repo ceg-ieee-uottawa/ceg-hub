@@ -1,6 +1,7 @@
 import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import { asset } from '../lib/asset'
+import CircuitField from './CircuitField'
 import Reveal from './Reveal'
 import Section from './Section'
 
@@ -22,13 +23,20 @@ export default function Opportunities() {
                 {...(item.href ? { href: item.href, target: '_blank', rel: 'noreferrer' } : {})}
                 className="card-lift group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-surface"
               >
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <img
-                    src={asset(item.image)}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105"
-                  />
+                <div className="relative aspect-[16/9] overflow-hidden bg-bg">
+                  {item.image ? (
+                    <img
+                      src={asset(item.image)}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <>
+                      <CircuitField className="opacity-70" />
+                      <div className="bloom absolute -right-16 -top-16 h-64 w-64 opacity-80" />
+                    </>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
                 </div>
                 <div className="p-7">
