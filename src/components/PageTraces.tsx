@@ -11,8 +11,8 @@ import CircuitField from './CircuitField'
 const WIDTH = 'calc(max(0px, (100vw - 1240px) / 2) + var(--shell-x))'
 
 const fade = (toward: 'right' | 'left') => ({
-  maskImage: `linear-gradient(to ${toward}, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
-  WebkitMaskImage: `linear-gradient(to ${toward}, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
+  maskImage: `linear-gradient(to ${toward}, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
+  WebkitMaskImage: `linear-gradient(to ${toward}, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 93%, transparent 100%)`,
   maskComposite: 'intersect' as const,
   WebkitMaskComposite: 'source-in' as const,
   width: WIDTH,
@@ -38,11 +38,11 @@ function Run({ flip = false }: { flip?: boolean }) {
 
 export default function PageTraces() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden xl:block">
-      <div className="absolute inset-y-0 left-0 opacity-70" style={fade('right')}>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden md:block">
+      <div className="absolute inset-y-0 left-0 opacity-80" style={fade('right')}>
         <Run />
       </div>
-      <div className="absolute inset-y-0 right-0 opacity-70" style={fade('left')}>
+      <div className="absolute inset-y-0 right-0 opacity-80" style={fade('left')}>
         <Run flip />
       </div>
     </div>

@@ -5,7 +5,7 @@ export default function Footer() {
   const { copy } = useLang()
 
   return (
-    <footer className="pb-10">
+    <footer className="py-10">
       <div className="shell flex flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
         <span className="text-center sm:text-left">
           {copy.society} {copy.name} &middot; {copy.university}

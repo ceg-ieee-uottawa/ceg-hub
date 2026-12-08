@@ -118,7 +118,7 @@ export default function Carousel({
         className="flex snap-x snap-mandatory overflow-x-auto rounded-sm border border-line bg-surface [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {run.map((slide, i) => (
-          <figure key={`${slide.id}-${i}`} className={`w-full shrink-0 snap-center ${frame}`}>
+          <figure key={`${slide.id}-${i}`} className={`w-full shrink-0 overflow-hidden snap-center ${frame}`}>
             <img
               src={asset(slide.src)}
               alt={i < slides.length ? (alts[slide.id] ?? '') : ''}

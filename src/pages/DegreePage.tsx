@@ -2,7 +2,6 @@ import PageHead from '../components/PageHead'
 import Degree from '../components/Degree'
 import Faculty from '../components/Faculty'
 import Articles from '../components/Articles'
-import Join from '../components/Join'
 import Campus from '../components/Campus'
 import { useLang } from '../lib/lang'
 
@@ -20,7 +19,6 @@ export default function DegreePage() {
       <Faculty />
       <Articles />
       <Campus />
-      <Join />
     </>
   )
 }

@@ -136,7 +136,7 @@ export const fr: Copy = {
   team: {
     eyebrow: "L'équipe",
     title: 'Bâti par des étudiants',
-    line: "Nous sommes des ingénieurs, des designers et des bâtisseurs, avec un an ou deux d'écart tout au plus. Le matériel s'apprend à l'établi, la carte devant soi et à côté quelqu'un qui a déjà fait l'erreur, et c'est ainsi que tout se déroule ici. Viens avec quelque chose que tu veux fabriquer.",
+    line: "La façon la plus rapide d'apprendre le matériel, c'est à l'établi à côté de quelqu'un qui le fait déjà, et c'est ainsi que tout se déroule ici. Nous sommes des ingénieurs, des designers et des bâtisseurs, et toute personne qui veut fabriquer quelque chose est la bienvenue, y compris celles à qui on ne l'a jamais montré.",
     alts: {
       poster: "L'exécutif du chapitre sur les marches, sous les lettres CEGSC",
       stairwell: "L'exécutif dans la passerelle du pavillon de génie",
