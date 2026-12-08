@@ -54,7 +54,7 @@ export const en: Copy = {
 
   communityHero: {
     eyebrow: 'Kanata North to campus',
-    title: 'What does it mean to be a\ncomputer engineer?',
+    title: 'What does it mean\nto be a\ncomputer engineer?',
     mark: 'computer engineer',
     line: 'The board under the screen, the logic inside the chip, the code that runs before an operating system does. Four years of it here, and a city that hires for it twenty minutes up the highway.',
     alt: 'A student soldering at a table, leads and tape spread around the board',

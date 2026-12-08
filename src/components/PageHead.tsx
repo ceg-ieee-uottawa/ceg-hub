@@ -17,7 +17,11 @@ export default function PageHead({
   media?: ReactNode
 }) {
   return (
-    <header className="relative flex min-h-svh items-center overflow-hidden border-b border-line pt-20">
+    <header
+      className={`relative flex items-center overflow-hidden border-b border-line pt-20 ${
+        media ? 'min-h-svh' : ''
+      }`}
+    >
       <div
         className={`pointer-events-none absolute inset-0 ${media ? 'opacity-60' : 'opacity-25'}`}
         style={{
@@ -31,7 +35,7 @@ export default function PageHead({
       <div className="dot-grid absolute bottom-6 left-0 h-32 w-32 opacity-20" />
 
       <div
-        className={`shell relative z-10 w-full py-10 ${
+        className={`shell relative z-10 w-full py-14 md:py-20 ${
           media ? 'grid items-center gap-12 md:grid-cols-[1.15fr_1fr]' : ''
         }`}
       >

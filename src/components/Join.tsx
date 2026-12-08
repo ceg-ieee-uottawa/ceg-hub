@@ -18,9 +18,12 @@ export default function Join() {
   const { copy } = useLang()
 
   return (
-    <section id="join" className="relative overflow-hidden border-t border-line py-14 md:py-16">
+    <section id="join" className="relative overflow-hidden py-16 md:py-20">
       <CircuitField className="opacity-40" />
       <div className="bloom absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2" />
+      {/* the block comes up out of black and goes back down into it */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-bg to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
 
       <div className="shell relative text-center">
         <Reveal>

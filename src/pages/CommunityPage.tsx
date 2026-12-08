@@ -16,7 +16,7 @@ import PageTraces from '../components/PageTraces'
 export default function CommunityPage() {
   return (
     <div className="relative">
-      <PageTraces />
+      <PageTraces skip={['team']} />
       <div className="relative z-10">
         <CommunityHero />
         <Gallery />

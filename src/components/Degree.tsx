@@ -47,7 +47,7 @@ export default function Degree() {
   const title = (c: Course) => p.courseTitles?.[c.code] ?? c.title
 
   return (
-    <section id="degree" className="pb-16 md:pb-24">
+    <section id="degree" className="pt-14 pb-16 md:pt-20 md:pb-24">
       <div className="shell">
         <Reveal>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
