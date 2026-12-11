@@ -12,7 +12,7 @@ export default function CommunityHero() {
   const h = copy.communityHero
 
   return (
-    <header className="relative flex min-h-svh items-center overflow-hidden border-b border-line pt-20">
+    <header className="relative flex min-h-svh items-center overflow-hidden border-b border-line py-20">
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
@@ -25,7 +25,7 @@ export default function CommunityHero() {
       <div className="bloom absolute -right-40 -top-52 h-[40rem] w-[40rem] opacity-80" />
       <div className="dot-grid absolute bottom-10 left-0 h-36 w-36 opacity-20" />
 
-      <div className="shell relative z-10 grid w-full items-center gap-12 py-10 md:grid-cols-[1.15fr_1fr]">
+      <div className="shell relative z-10 grid w-full items-center gap-12 md:grid-cols-[1.15fr_1fr]">
         <Reveal>
           <div>
             <p className="eyebrow mb-5">{h.eyebrow}</p>

@@ -18,8 +18,8 @@ export default function PageHead({
 }) {
   return (
     <header
-      className={`relative flex items-center overflow-hidden border-b border-line pt-20 ${
-        media ? 'min-h-svh' : ''
+      className={`relative flex items-center overflow-hidden border-b border-line ${
+        media ? 'min-h-svh py-20' : 'pt-20'
       }`}
     >
       <div
@@ -35,8 +35,10 @@ export default function PageHead({
       <div className="dot-grid absolute bottom-6 left-0 h-32 w-32 opacity-20" />
 
       <div
-        className={`shell relative z-10 w-full py-14 md:py-20 ${
-          media ? 'grid items-center gap-12 md:grid-cols-[1.15fr_1fr]' : ''
+        className={`shell relative z-10 w-full ${
+          media
+            ? 'grid items-center gap-12 md:grid-cols-[1.15fr_1fr]'
+            : 'py-14 md:py-20'
         }`}
       >
         <Reveal>
