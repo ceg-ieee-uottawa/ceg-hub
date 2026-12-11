@@ -1,8 +1,10 @@
 import PageHead from '../components/PageHead'
+import Clip from '../components/Clip'
 import Degree from '../components/Degree'
 import Faculty from '../components/Faculty'
 import Articles from '../components/Articles'
 import Campus from '../components/Campus'
+import { shared } from '../content'
 import { useLang } from '../lib/lang'
 import marked from '../components/Marked'
 
@@ -15,7 +17,12 @@ export default function DegreePage() {
 
   return (
     <>
-      <PageHead title={marked(page.title, page.mark)} sub={page.sub} line={page.line} />
+      <PageHead
+        title={marked(page.title, page.mark)}
+        sub={page.sub}
+        line={page.line}
+        media={<Clip src={shared.degreeHero.video} poster={shared.degreeHero.poster} />}
+      />
       <Degree />
       <Faculty />
       <Articles />

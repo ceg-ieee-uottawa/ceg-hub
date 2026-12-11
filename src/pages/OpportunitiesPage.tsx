@@ -22,6 +22,7 @@ export default function OpportunitiesPage() {
           <Clip
             src={shared.opportunitiesHero.video}
             poster={shared.opportunitiesHero.poster}
+            sound
           />
         }
       />

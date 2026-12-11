@@ -48,6 +48,7 @@ export const fr: Copy = {
 
   campusAlt: "Le pavillon de génie au crépuscule, sa façade de verre éclairée de l'intérieur",
   menuLabel: 'Menu',
+  soundLabel: { on: 'Activer le son', off: 'Couper le son' },
   doorsLabel: 'Commence ici',
 
   communityHero: {

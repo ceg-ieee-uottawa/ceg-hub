@@ -41,6 +41,7 @@ export type Shared = {
   communityHero: { video: string; poster: string }
   campus: { image: string }
   opportunitiesHero: { video: string; poster: string }
+  degreeHero: { video: string; poster: string }
   riscv: { poster: string; site: string; luma: string; linkedin: string }
   faculty: Person[]
   conference: {
@@ -88,6 +89,7 @@ export type Copy = {
 
   doorsLabel: string
   menuLabel: string
+  soundLabel: { on: string; off: string }
   campusAlt: string
 
   communityHero: { eyebrow: string; title: string; mark: string; line: string; alt: string }

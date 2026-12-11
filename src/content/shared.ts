@@ -25,7 +25,8 @@ export const shared: Shared = {
 
   // the strip above the footer, and the clip beside the opportunities title
   campus: { image: '/brand/campus.jpg' },
-  opportunitiesHero: { video: '/video/display.mp4', poster: '/video/display.jpg' },
+  opportunitiesHero: { video: '/video/projects.mp4', poster: '/video/projects.jpg' },
+  degreeHero: { video: '/video/display.mp4', poster: '/video/display.jpg' },
   workshops: { image: '/gallery/verilog.jpg' },
 
   // RISC-V Ottawa is ours, so it sits with the community and not with other
